@@ -1183,7 +1183,7 @@ function crumbs(items){return '<nav class="crumbs" aria-label="Ścieżka"><a hre
 
 /* ---------- nagłówek i menu ---------- */
 function renderNav(){var mc=vC().map(function(c){return '<a class="mi" href="#'+c.k+'">'+esc(c.n)+'</a>'}).join("");
-$("navlinks").innerHTML='<li class="dd" id="dd"><button type="button" class="nl" id="ddb" aria-expanded="false" aria-controls="mega">Sklep'+ui("down","chev")+'</button><div class="mega" id="mega"><div class="mega-in">'+mc+'</div><a class="mall" href="#produkty">Zobacz wszystkie produkty</a></div></li>'+vC().filter(inMenu).map(function(c){return '<li><a class="nl" href="#'+c.k+'">'+esc(sname(c))+'</a></li>'}).join("")+'<li><a class="nl" href="#onas">O nas</a></li><li><a class="nl" href="#blog">Blog</a></li><li><a class="nl" href="#kontakt">Kontakt</a></li>';
+$("navlinks").innerHTML='<li class="dd" id="dd"><button type="button" class="nl" id="ddb" aria-expanded="false" aria-controls="mega">Sklep'+ui("down","chev")+'</button><div class="mega" id="mega"><div class="mega-in">'+mc+'</div><a class="mall" href="#produkty">Zobacz wszystkie produkty</a></div></li>'+'<li><a class="nl" href="#onas">O nas</a></li><li><a class="nl" href="#blog">Blog</a></li><li><a class="nl" href="#kontakt">Kontakt</a></li>';
 $("mcats").innerHTML='<li><a href="#produkty">Wszystkie produkty</a></li>'+vC().map(function(c){return '<li><a href="#'+c.k+'">'+esc(c.n)+'</a></li>'}).join("");
 markNav()}
 var navKey="";
@@ -1654,31 +1654,31 @@ return resizeImg(file,760).then(function(r){return{src:r.url}})}
 
 /* kategorie */
 function catAdm(){var h='<div class="ah"><div><h1>Kategorie</h1><p class="asub">Kolejność tutaj to kolejność w sklepie. Strzałkami przesuwasz kategorię wyżej lub niżej.</p></div><button type="button" class="cta" data-act="cnew"'+(canW?'':' disabled')+'>Dodaj kategorię</button></div>'+modeNote();
-return h+'<div class="sgrid">'+C.map(function(c,i){var n=P.filter(function(p){return p.c===c.k}).length;return '<div class="scard'+(c.h?' off':'')+'"><span class="cc sm" aria-hidden="true">'+catVisual(c)+'</span><div class="sci"><b>'+esc(c.n)+'</b><small>'+nProd(n)+(inMenu(c)?', w menu':'')+(c.h?', ukryta':'')+'</small></div><div class="scact"><button type="button" class="ib2" id="cu-'+c.k+'" data-act="cup:'+i+'" aria-label="Przesuń wyżej: '+esc(c.n)+'"'+(i&&canW?'':' disabled')+'>'+ui("up")+'</button><button type="button" class="ib2" id="cd-'+c.k+'" data-act="cdn:'+i+'" aria-label="Przesuń niżej: '+esc(c.n)+'"'+(i<C.length-1&&canW?'':' disabled')+'>'+ui("down")+'</button><button type="button" class="add sm" data-act="cedit:'+c.k+'">Edytuj</button></div></div>'}).join("")+'</div>'}
+return h+'<div class="sgrid">'+C.map(function(c,i){var n=P.filter(function(p){return p.c===c.k}).length;return '<div class="scard'+(c.h?' off':'')+'"><span class="cc sm" aria-hidden="true">'+catVisual(c)+'</span><div class="sci"><b>'+esc(c.n)+'</b><small>'+nProd(n)+(c.h?', ukryta':'')+'</small></div><div class="scact"><button type="button" class="ib2" id="cu-'+c.k+'" data-act="cup:'+i+'" aria-label="Przesuń wyżej: '+esc(c.n)+'"'+(i&&canW?'':' disabled')+'>'+ui("up")+'</button><button type="button" class="ib2" id="cd-'+c.k+'" data-act="cdn:'+i+'" aria-label="Przesuń niżej: '+esc(c.n)+'"'+(i<C.length-1&&canW?'':' disabled')+'>'+ui("down")+'</button><button type="button" class="add sm" data-act="cedit:'+c.k+'">Edytuj</button></div></div>'}).join("")+'</div>'}
 function sedFrom(c,isNew){return {k:c.k||"",n:c.n||"",sn:c.sn||"",d:c.d||"",ic:icoKey(c),cp:!!c.cp,img:c.img||null,src:c.src||null,i:c.i||null,fit:!!c.fit,m:c.k?inMenu(c):false,h:!!c.h,o:c.o!=null?c.o:null,isNew:!!isNew}}
 function openCat(c,isNew,opener){sed=sedFrom(c,isNew);sedOrig=JSON.stringify(sed);if(opener)slOpener=opener;openSlide(catHtml(),"c_n");catPrev()}
 function cphotoHtml(){var s=imgSrc(sed);return '<div class="imgp"><span class="th">'+(s?'<img src="'+s+'" alt="">':ui("image"))+'</span><label class="add sm ghost up">'+ui("image")+'<span>'+(s?'Zmień zdjęcie':'Wgraj zdjęcie')+'</span><input type="file" id="c_file" class="sr" accept="image/*"></label>'+(s?'<button type="button" class="add sm ghost" data-act="cimgdel">Usuń zdjęcie</button>':'')+'</div><p class="ferr" id="c_file_e"></p>'}
 function catHtml(){var s=sed;
 var h='<div class="sl-back" data-act="gclose"></div><div class="sl-panel" role="dialog" aria-modal="true" aria-labelledby="ceh"><div class="sl-h"><div><p class="sl-k">'+(s.isNew?'Nowa kategoria':'Edycja kategorii')+'</p><h2 id="ceh">'+(esc(s.n)||'Nowa kategoria')+'</h2></div><button type="button" class="x" data-act="gclose" aria-label="Zamknij edycję">'+ui("x")+'</button></div><div class="sl-b"><div class="sl-form">';
 h+='<section class="fs" aria-labelledby="cf1"><h3 id="cf1">Nazwa i opis</h3>'+fld("c_n","Nazwa kategorii",'<input id="c_n" data-c="n" maxlength="40" value="'+esc(s.n)+'" autocomplete="off">',{cnt:40,len:s.n.length})+
-fld("c_sn","Krótka nazwa w menu (opcjonalnie)",'<input id="c_sn" data-c="sn" maxlength="20" placeholder="'+esc(s.n)+'" value="'+esc(s.sn)+'" autocomplete="off">',{hint:"Np. „Paprykarz” zamiast „Paprykarz szczeciński”, żeby menu było krótsze."})+
+
 fld("c_d","Opis",'<textarea id="c_d" data-c="d" rows="3">'+esc(s.d)+'</textarea>',{hint:"Widać go na stronie kategorii, pod jej nazwą."})+'</section>';
 h+='<section class="fs" aria-labelledby="cf2"><h3 id="cf2">Wygląd na stronie głównej</h3><div class="seg" role="radiogroup" aria-label="Co pokazać w kółku"><label><input type="radio" name="cvis" value="ic" data-c="cp"'+(s.cp?'':' checked')+'>Ikona</label><label><input type="radio" name="cvis" value="ph" data-c="cp"'+(s.cp?' checked':'')+'>Zdjęcie</label></div>';
 h+='<div id="cicons"'+(s.cp?' hidden':'')+'><p class="flab" id="icl">Wybierz ikonę</p><div class="icgrid" role="group" aria-labelledby="icl">'+Object.keys(ICONS).map(function(k){return '<button type="button" class="icb" data-ic="'+k+'" aria-pressed="'+(s.ic===k)+'" aria-label="'+ICONS[k].n+'" title="'+ICONS[k].n+'">'+icon(k)+'</button>'}).join("")+'</div></div><div id="cphoto"'+(s.cp?'':' hidden')+'>'+cphotoHtml()+'</div></section>';
-h+='<section class="fs" aria-labelledby="cf3"><h3 id="cf3">Widoczność</h3>'+swt('data-c="m"',s.m,'Pokaż w menu głównym (pasek pod logo)')+swt('data-c="vis"',!s.h,'Widoczna w sklepie')+'<p class="hint">Ukryta kategoria znika ze sklepu razem ze swoimi produktami.</p></section>';
+h+='<section class="fs" aria-labelledby="cf3"><h3 id="cf3">Widoczność</h3>'+swt('data-c="vis"',!s.h,'Widoczna w sklepie')+'<p class="hint">Ukryta kategoria znika ze sklepu razem ze swoimi produktami.</p></section>';
 h+='</div><aside class="sl-prev" aria-label="Podgląd"><p class="sl-pl">Podgląd na stronie głównej</p><div class="prevc" id="ceprev" inert></div></aside></div>';
 return h+slFoot(s.isNew,"cdel2","csave")+'</div>'}
 function catPrev(){var b=$("ceprev");if(!b||!sed)return;b.innerHTML='<div class="cat"><span class="cc">'+catVisual({k:sed.k,ic:sed.ic,cp:sed.cp,img:sed.img,src:sed.src,i:sed.i})+'</span><span class="cn">'+(esc(sed.n)||"Nazwa kategorii")+'</span></div>'}
 function catInput(t){var f=t.dataset.c;if(!sed||!f)return;
 if(f==="cp"){sed.cp=t.value==="ph";$("cicons").hidden=sed.cp;$("cphoto").hidden=!sed.cp}
 else if(t.type==="checkbox"){if(f==="vis")sed.h=!t.checked;else sed[f]=t.checked}
-else{sed[f]=t.value;var c=$(t.id+"_c");if(c)c.textContent=t.value.length+"/"+t.maxLength;if(f==="n"){$("ceh").textContent=t.value.trim()||"Nowa kategoria";$("c_sn").placeholder=t.value}}
+else{sed[f]=t.value;var c=$(t.id+"_c");if(c)c.textContent=t.value.length+"/"+t.maxLength;if(f==="n"){$("ceh").textContent=t.value.trim()||"Nowa kategoria"}}
 clearFe(t.id);catPrev()}
 function catSave(){var s=sed;if(!s)return;if(!canW)return toast("Masz dostęp tylko do podglądu.");var n=s.n.trim(),bad=[];if(!n)bad.push(["c_n","Podaj nazwę kategorii."]);
 if(s.cp&&!imgSrc(s))bad.push(["c_file","Wgraj zdjęcie albo wybierz ikonę."]);showErr(bad);if(bad.length||busy)return;
 var isNew=!s.k||!cat(s.k),k=s.k||slug(n);
 var o={k:k,n:n,d:s.d.trim(),o:s.o!=null?s.o:((C.length?C[C.length-1].o||0:0)+10),ic:s.ic,m:s.m?1:0};
-if(s.sn.trim())o.sn=s.sn.trim();if(s.cp)o.cp=1;if(s.h)o.h=true;if(s.img)o.img=s.img;else if(s.src)o.src=s.src;else if(s.i)o.i=s.i;if(s.fit)o.fit=1;
+if(s.sn&&s.sn.trim())o.sn=s.sn.trim();if(s.cp)o.cp=1;if(s.h)o.h=true;if(s.img)o.img=s.img;else if(s.src)o.src=s.src;else if(s.i)o.i=s.i;if(s.fit)o.fit=1;
 busy=true;store.saveCat(o).then(function(){busy=false;toast((isNew?"Dodano kategorię „":"Zapisano „")+n+"”.");if(isNew)slOpener='[data-act="cedit:'+k+'"]';closeSlide(true)},function(){busy=false})}
 function moveCat(i,d){var a=C[i],b=C[i+d];if(!a||!b||busy||!canW)return;var x=clone(a),y=clone(b),t=x.o;x.o=y.o;y.o=t;if(x.o===y.o)x.o=y.o+d;busy=true;
 store.saveCat(x).then(function(){return store.saveCat(y)}).then(function(){busy=false;renderPanel();var f=$((d<0?"cu-":"cd-")+a.k);if(f&&!f.disabled)f.focus();else{f=$((d<0?"cd-":"cu-")+a.k);if(f)f.focus()}},function(){busy=false})}
