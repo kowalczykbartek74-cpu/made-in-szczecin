@@ -19,7 +19,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<script type="application/ld+json" id="ldstore">{"@context":"https://schema.org","@type":"Store","name":"Made in Szczecin","description":"Pamiątki i smaki ze Szczecina","address":{"@type":"PostalAddress","streetAddress":"ul. Sienna 11","addressLocality":"Szczecin","addressCountry":"PL"}}</script>
+<link rel="preload" href="/fonts/figtree-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bitter-600-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bitter-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json" id="ldstore">{"@context": "https://schema.org", "@type": "Store", "name": "Made in Szczecin", "description": "Pamiątki i smaki ze Szczecina", "address": {"@type": "PostalAddress", "streetAddress": "ul. Sienna 11", "addressLocality": "Szczecin", "addressCountry": "PL"}, "url": "https://made-in-szczecin.vercel.app/", "image": "https://made-in-szczecin.vercel.app/img/store.jpg"}</script>
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
@@ -47,7 +51,7 @@
 </nav>
 <div id="tresc"></div>
 
-<main id="home" class="view">
+<main id="home" class="view" hidden>
   <section class="hero" id="hero" aria-label="Wyróżnione"></section>
   <section class="sec" id="sklep" aria-labelledby="cath">
     <h2 class="sh" id="cath">Kategorie</h2>
@@ -65,7 +69,7 @@
   </section>
   <section class="visit" id="odwiedz" aria-labelledby="visith">
     <div class="in">
-      <img data-img="display" alt="Wystawa przed sklepem Made in Szczecin" loading="lazy">
+      <img data-img="display" data-sizes="(min-width: 901px) 600px, 100vw" alt="Wystawa przed sklepem Made in Szczecin" loading="lazy">
       <div>
         <h2 id="visith">Odwiedź nasz sklep</h2>
         <p>Wszystko, co tu widzisz, możesz obejrzeć na żywo, dotknąć i spróbować. Zamówienie z internetu odbierzesz u nas bez kosztów dostawy.</p>
@@ -78,20 +82,16 @@
 
 <main id="catv" class="view pgw" hidden></main>
 <main id="srch" class="view pgw" hidden></main>
-<main id="favv" class="view pgw" hidden></main>
+<main id="favv" class="view pgw"></main>
 <main id="pdp" class="view pgw" hidden></main>
-<main id="about" class="view abt" hidden>
-  <nav class="crumbs" aria-label="Ścieżka"><a href="#">Strona główna</a><span aria-hidden="true">/</span><span aria-current="page">O nas</span></nav>
-  <h1>O nas</h1>
-  <img data-img="display" alt="Wystawa przed sklepem Made in Szczecin" loading="lazy">
-  <p>Made in Szczecin to mały sklep przy ulicy Siennej 11, kilka kroków od Rynku Siennego i Starego Ratusza. Zbieramy w jednym miejscu to, z czym Szczecin kojarzy się najbardziej: paprykarz, gryfa, port, żagle i lokalne słówka, których nie zrozumie nikt spoza miasta.</p><p>Stawiamy na rzeczy, które da się podarować z uśmiechem: smaki do spróbowania, kubki i koszulki do noszenia na co dzień, drewniane rybki i pocztówki do powieszenia na ścianie. Część produktów przygotowujemy razem z lokalnymi wytwórcami.</p><p>Zajrzyj do nas przy Siennej 11 albo zamów online – wysyłamy w całej Polsce.</p>
-</main>
-<main id="blog" class="view pgw" hidden><nav class="crumbs" aria-label="Ścieżka"><a href="#">Strona główna</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav><h1>Dziennik pokładowy</h1><p class="lead2">Historie, smaki i szczecińskie ciekawostki.</p><div class="grid blogg" id="bgrid"></div></main>
-<main id="post" class="view abt" hidden><div id="postc"></div><h1 id="postt"></h1><img id="posti" alt=""><div id="postb"></div><div id="postx"></div></main>
+<main id="about" class="view abt" hidden></main>
+<main id="blog" class="view pgw" hidden></main>
+<main id="post" class="view abt" hidden></main>
 <main id="acct" class="view pg" hidden><div id="acb"></div></main>
 <main id="panel" class="view adm-v" hidden><div id="pnb"></div></main>
 <main id="checkout" class="view pg" hidden><a class="back" href="#">Wróć do sklepu</a><div id="chb"></div></main>
-<main id="info" class="view pg" hidden><div id="infoc"></div><h1 id="infot"></h1><div id="infob"></div></main>
+<main id="info" class="view pg" hidden></main>
+<main id="nf" class="view pg" hidden></main>
 
 <section class="nlb" id="nlb" aria-labelledby="nlh">
   <div class="nlb-in">

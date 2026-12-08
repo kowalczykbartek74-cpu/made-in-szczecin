@@ -1,22 +1,38 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/produkt/mis-001-klasyk-360-g",
+      "destination": "/produkt/mis-001-paprykarz-szczecinski-klasyk-360-g",
+      "permanent": true
+    },
+    {
+      "source": "/produkt/mis-002-klasyk-180-g",
+      "destination": "/produkt/mis-002-paprykarz-szczecinski-klasyk-180-g",
+      "permanent": true
+    },
+    {
+      "source": "/produkt/mis-003-pikantny-360-g",
+      "destination": "/produkt/mis-003-paprykarz-szczecinski-pikantny-360-g",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/produkt/:slug",
-      "destination": "/"
-    },
-    {
-      "source": "/kategoria/:k",
-      "destination": "/"
-    },
-    {
-      "source": "/blog/:k",
-      "destination": "/"
-    },
-    {
       "source": "/zamowienie/:id",
-      "destination": "/"
+      "destination": "/zamowienie"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

@@ -1,9 +1,4 @@
 User-agent: *
-Disallow: /kasa
-Disallow: /konto
-Disallow: /panel
-Disallow: /zamowienie/
-Disallow: /ulubione
-Disallow: /szukaj
+Allow: /
 
 Sitemap: https://made-in-szczecin.vercel.app/sitemap.xml
