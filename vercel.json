@@ -1,1 +1,22 @@
-{"cleanUrls":true}
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/produkt/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kategoria/:k",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/:k",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/zamowienie/:id",
+      "destination": "/index.html"
+    }
+  ]
+}
