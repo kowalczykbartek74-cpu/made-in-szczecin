@@ -4,19 +4,19 @@
   "rewrites": [
     {
       "source": "/produkt/:slug",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/kategoria/:k",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/blog/:k",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/zamowienie/:id",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }
