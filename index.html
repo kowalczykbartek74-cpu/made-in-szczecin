@@ -8,6 +8,12 @@
 <meta name="description" content="Sklep z pamiątkami ze Szczecina: paprykarz szczeciński, paprykrówki, pierniki, kubki, koszulki i zestawy prezentowe. Sklep stacjonarny przy ul. Siennej 11 i wysyłka w całej Polsce.">
 <meta property="og:title" content="Made in Szczecin – pamiątki i smaki ze Szczecina">
 <meta property="og:description" content="Paprykarz, paprykrówki, pierniki, kubki i drobiazgi z gryfem. Sklep przy ul. Siennej 11.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://made-in-szczecin.vercel.app/">
+<meta property="og:image" content="https://made-in-szczecin.vercel.app/img/store.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://made-in-szczecin.vercel.app/">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Made in Szczecin","description":"Pamiątki i smaki ze Szczecina","address":{"@type":"PostalAddress","streetAddress":"ul. Sienna 11","addressLocality":"Szczecin","addressCountry":"PL"}}</script>
@@ -883,6 +889,39 @@ label.up,.drop{position:relative}
   body.sb .ft{padding-bottom:84px}
   .cotop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;background:var(--sky);border-radius:6px;padding:12px 16px;margin:0 0 16px;font-size:16px}
 }
+
+/* v4.3 – runda 2 */
+.gmain img.sd{object-fit:scale-down}
+.tiles2.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles2.t3 .tile2{aspect-ratio:4/5}
+.tiles2.t3 .tbox{width:min(86%,360px);padding:18px 18px 20px;bottom:20px}
+.tiles2.t3 .tt{font-size:clamp(20px,1.8vw,24px)}
+.pacc{margin-top:22px;border-top:1px solid var(--line)}
+.acc{border-bottom:1px solid var(--line)}
+.acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;font-weight:700;font-size:17px;border-radius:4px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-5px 6px 0 0;transition:transform .2s}
+.acc[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.acc summary:focus-visible{outline:3px solid var(--port);outline-offset:2px}
+.accb{padding:0 2px 18px;font-size:16px;line-height:1.55}
+.accb p{margin:0 0 10px}
+.accb .tb{margin:0 0 12px}
+.accb .ol{margin:0 0 10px}
+.done .sit{margin:16px 0 8px}
+.bank{background:var(--sky);border-radius:6px;padding:16px 18px;margin:16px 0}
+.bank h3{margin:0 0 8px;font-size:18px}
+.bank .odl{margin:0}
+.nrb{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.wdi{background:var(--sky);border-radius:6px;padding:12px 14px;margin-top:10px;font-size:15px}
+.wdi p{margin:0}
+.ord .lnk{display:inline-block;margin-top:6px;font-size:15px}
+.vco .nlb{display:none}
+.soc[hidden]{display:none}
+@media (hover:none){.card .fav:not([aria-pressed="true"]){display:grid;width:40px;height:40px;top:6px;right:6px}}
+@media (min-width:700px) and (max-width:900px){.pd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}}
+@media (min-width:600px) and (max-width:900px){.tiles2.t3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tiles2.t3 .tbox{width:90%;padding:12px 10px 14px;bottom:12px}.tiles2.t3 .td{font-size:14px}.tiles2.t3 .tb2{padding:7px 12px;font-size:14px}}
+@media (max-width:599px){.tiles2.t3{grid-template-columns:1fr}.tiles2.t3 .tile2{aspect-ratio:4/3}}
+.box h2.sech{font-size:19px;margin:18px 0 4px}
 </style>
 </head>
 <body>
@@ -973,7 +1012,7 @@ label.up,.drop{position:relative}
     <div><h3>Sklep</h3><ul><li><a href="#onas">O nas</a></li><li><a href="#blog">Blog</a></li><li><a href="#dla-firm">Upominki dla firm</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
     <div><h3>Informacje</h3><ul><li><a href="#regulamin">Regulamin</a></li><li><a href="#prywatnosc">Polityka prywatności</a></li></ul></div>
   </div>
-  <div class="ft-bot"><span id="ftfirm"></span><a href="#panel">Panel sprzedawcy</a></div>
+  <div class="ft-bot"><span id="ftfirm"></span></div>
 </footer>
 
 <div id="shade"></div>
@@ -1122,7 +1161,7 @@ function ui(k,cls){return '<svg class="ui'+(cls?' '+cls:'')+'" viewBox="0 0 24 2
 var FREE=149;
 var SHIP=[{k:"paczkomat",n:"Paczkomat InPost",p:14.99,free:1,t:"1–2 dni robocze"},{k:"kurier",n:"Kurier",p:19.99,free:1,t:"1–2 dni robocze"},{k:"odbior",n:"Odbiór osobisty, ul. Sienna 11",p:0,t:"zwykle tego samego dnia"}];
 var PAYS=[{k:"blik",n:"BLIK"},{k:"p24",n:"Szybki przelew / karta"},{k:"przelew",n:"Przelew tradycyjny"},{k:"sklep",n:"Płatność w sklepie przy odbiorze",only:"odbior"}];
-var SHOP0={firm:"",nip:"",street:"ul. Sienna 11",pc:"",city:"Szczecin",email:"",phone:"",hours:"",fb:"https://www.facebook.com/",ig:"https://www.instagram.com/",free:149,pk:14.99,ku:19.99};
+var SHOP0={firm:"",nip:"",street:"ul. Sienna 11",pc:"",city:"Szczecin",email:"",phone:"",hours:"",fb:"",ig:"",bank:"",free:149,pk:14.99,ku:19.99};
 function mergeShop(x){var s=JSON.parse(JSON.stringify(SHOP0));if(x&&typeof x==="object")Object.keys(SHOP0).forEach(function(k){if(x[k]!=null)s[k]=x[k]});return s}
 var SHOP=mergeShop(null);try{SHOP=mergeShop(JSON.parse(localStorage.getItem("mis_shop")||"null"))}catch(e){}
 function applyShop(){FREE=+SHOP.free>0?+SHOP.free:0;SHIP[0].p=+SHOP.pk||0;SHIP[1].p=+SHOP.ku||0;SHIP[2].n="Odbiór osobisty, "+(SHOP.street||"w sklepie")}
@@ -1146,14 +1185,14 @@ function inMenu(c){return c.m!=null?!!c.m:DEF_MENU.indexOf(c.k)>-1}
 
 /* ---------- strona główna: ustawienia ---------- */
 var HOME0={top:"Darmowa dostawa od 149 zł. Zamówienie odbierzesz też w sklepie przy ul. Siennej 11.",
-hero:{k:"Sklep z pamiątkami przy ul. Siennej 11",t:"Smaki i pamiątki Made in Szczecin",d:"Paprykarz, paprykrówki, pierniki, kubki i drobiazgi z gryfem. Na prezent i dla siebie.",b1:"Zobacz produkty",l1:"produkty",b2:"Zestawy na prezent",l2:"zestawy",il:"display",ir:"shirt"},
-tiles:[{t:"Prezenty na święta",d:"Gotowe zestawy ze szczecińskimi smakami",b:"Zobacz zestawy",l:"zestawy",im:"candy"},{t:"Szczecińska szmula i many",d:"Kubki ze szczecińskim słowniczkiem",b:"Zobacz kubki",l:"kubki",im:"mug"}],
+hero:{k:"Sklep z pamiątkami przy ul. Siennej 11",t:"Smaki i pamiątki Made in Szczecin",d:"Paprykarz, paprykrówki, pierniki, kubki i drobiazgi z gryfem. Na prezent i dla siebie.",b1:"Zobacz produkty",l1:"produkty",b2:"Zestawy na prezent",l2:"zestawy",il:"display",ir:"mug"},
+tiles:[{t:"Prezenty na święta",d:"Gotowe zestawy ze szczecińskimi smakami",b:"Zobacz zestawy",l:"zestawy",im:"candy"},{t:"Koszulki z gryfem",d:"Także w rozmiarach dziecięcych",b:"Zobacz koszulki",l:"koszulki",im:"shirt"},{t:"Morskie pamiątki",d:"Drewniane rybki, zawieszki i żaglówka",b:"Zobacz rybki",l:"rybki",im:"fish"}],
 sp:{on:true,pid:"MIS-001",k:"Polecamy",t:"Paprykarz szczeciński Klasyk",d:"Słoik, który zna każdy szczecinianin. Receptura narodziła się w 1965 roku na dalekomorskich połowach. Zabierz kawałek tej historii do domu.",b:"Zobacz smaki",l:"paprykarz",im:null},
 feat:true,news:true};
 function mergeHome(x){var h=clone(HOME0);if(!x||typeof x!=="object")return h;
 ["top","feat","news"].forEach(function(k){if(x[k]!=null)h[k]=x[k]});
 if(x.hero)Object.assign(h.hero,x.hero);if(x.sp)Object.assign(h.sp,x.sp);
-if(Array.isArray(x.tiles))x.tiles.slice(0,2).forEach(function(t,i){Object.assign(h.tiles[i],t)});
+if(Array.isArray(x.tiles))x.tiles.slice(0,3).forEach(function(t,i){Object.assign(h.tiles[i],t)});
 return h}
 var HOME=clone(HOME0);try{HOME=mergeHome(JSON.parse(localStorage.getItem("mis_home")||"null"))}catch(e){}
 function imgOf(v){if(!v)return null;if(typeof v==="string")return IMG[v]||null;return imgSrc(v)}
@@ -1282,7 +1321,7 @@ function featList(){var all=vP(),f=all.filter(function(p){return p.f});if(!f.len
 function newsList(){var f=featList();return vP().filter(function(p){return imgSrc(p)&&f.indexOf(p)<0}).sort(function(a,b){return idn(b.id)-idn(a.id)}).slice(0,10)}
 function renderFeat(){var f=HOME.feat!==false?featList():[];$("polecane").hidden=!f.length;$("feat").innerHTML=f.map(function(p){return card(p,1)}).join("");carUpd($("feat"))}
 function renderNews(){var f=HOME.news!==false?newsList():[];if(f.length<4)f=[];$("nowosci").hidden=!f.length;$("news").innerHTML=f.map(function(p){return card(p,1)}).join("");carUpd($("news"))}
-function renderTiles(){$("kafle").innerHTML=HOME.tiles.map(function(t){var s=imgOf(t.im);return '<a class="tile2" href="'+lnk(t.l)+'">'+(s?'<img src="'+s+'" alt="" loading="lazy">':'<div class="ph">'+icon(icoKey(cat(t.l)))+'</div>')+'<span class="tbox"><span class="tt">'+esc(t.t)+'</span>'+(t.d?'<span class="td">'+esc(t.d)+'</span>':'')+(t.b?'<span class="tb2">'+esc(t.b)+'</span>':'')+'</span></a>'}).join("")}
+function renderTiles(){$("kafle").classList.toggle("t3",HOME.tiles.length>2);$("kafle").innerHTML=HOME.tiles.map(function(t){var s=imgOf(t.im);return '<a class="tile2" href="'+lnk(t.l)+'">'+(s?'<img src="'+s+'" alt="" loading="lazy">':'<div class="ph">'+icon(icoKey(cat(t.l)))+'</div>')+'<span class="tbox"><span class="tt">'+esc(t.t)+'</span>'+(t.d?'<span class="td">'+esc(t.d)+'</span>':'')+(t.b?'<span class="tb2">'+esc(t.b)+'</span>':'')+'</span></a>'}).join("")}
 function renderSpecial(){var s=HOME.sp,p=s.pid?prod(s.pid):null,e=$("oferta");
 if(p&&vP().indexOf(p)<0)p=null;
 if(!s.on||(s.pid&&!p)){e.hidden=true;return}
@@ -1292,9 +1331,10 @@ e.innerHTML='<div class="spi">'+(p?'<a href="#p-'+p.id+'" tabindex="-1" aria-hid
 function renderHome(){renderTop();renderHero();renderCats();renderFeat();renderTiles();renderSpecial();renderNews()}
 function carUpd(t){if(!t)return;var c=t.parentNode,max=t.scrollWidth-t.clientWidth-2;c.classList.toggle("noarr",max<=0);var p=c.querySelector(".prev"),n=c.querySelector(".next");if(p)p.disabled=t.scrollLeft<=2;if(n)n.disabled=t.scrollLeft>=max}
 function carAll(){Array.prototype.forEach.call(document.querySelectorAll(".track"),function(t){if(t.offsetParent)carUpd(t)})}
-function renderSoc(){var h="";if(SHOP.fb)h+='<a href="'+esc(SHOP.fb)+'" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a>';
-if(SHOP.ig)h+='<a href="'+esc(SHOP.ig)+'" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>';
-$("soc").innerHTML=h}
+function socOk(u){return !!u&&!/^https?:\/\/(www\.)?(facebook|instagram)\.com\/?$/i.test(String(u).trim())}
+function renderSoc(){var h="";if(socOk(SHOP.fb))h+='<a href="'+esc(SHOP.fb)+'" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a>';
+if(socOk(SHOP.ig))h+='<a href="'+esc(SHOP.ig)+'" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>';
+$("soc").innerHTML=h;$("soc").hidden=!h}
 function addrText(){return [SHOP.street,((SHOP.pc||"")+" "+(SHOP.city||"")).trim()].filter(Boolean).join(", ")}
 function hoursHtml(){return esc(SHOP.hours||"").replace(/\n/g,"<br>")}
 function mapUrl(){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(addrText())}
@@ -1302,7 +1342,7 @@ function telHref(t){return "tel:"+String(t).replace(/[^\d+]/g,"")}
 function renderShopInfo(){$("visaddr").innerHTML='<b>Made in Szczecin</b>'+esc(addrText())+(SHOP.hours?'<span class="hrs"><b>Godziny otwarcia</b>'+hoursHtml()+'</span>':'');
 $("vismap").href=mapUrl();
 $("ftaddr").innerHTML='<b>Made in Szczecin</b><br>'+esc(addrText())+(SHOP.hours?'<br>'+hoursHtml():'')+(SHOP.phone?'<br><a href="'+telHref(SHOP.phone)+'">'+esc(SHOP.phone)+'</a>':'')+(SHOP.email?'<br><a href="mailto:'+esc(SHOP.email)+'">'+esc(SHOP.email)+'</a>':'');
-var fm=$("ftfirm");fm.textContent=SHOP.firm?SHOP.firm+(SHOP.nip?", NIP "+SHOP.nip:""):"";
+var fm=$("ftfirm");fm.textContent="© "+new Date().getFullYear()+" "+(SHOP.firm||"Made in Szczecin")+(SHOP.nip?", NIP "+SHOP.nip:"");
 renderSoc()}
 
 /* ---------- kategorie, wyszukiwarka, ulubione ---------- */
@@ -1319,12 +1359,20 @@ h+=l.length?'<div class="grid">'+sortList(l).map(function(x){return card(x,all,2
 $("catv").innerHTML=h;
 var a=document.querySelector("#catv .chip2.on"),ch=a&&a.parentNode;if(a&&ch.scrollWidth>ch.clientWidth)ch.scrollLeft+=a.getBoundingClientRect().left-ch.getBoundingClientRect().left-(ch.clientWidth-a.offsetWidth)/2}
 function sugg(){return '<div class="chips wrap">'+["paprykarz","krówki","kubek","gryf","koszulka","pocztówka"].map(function(s){return '<button type="button" class="chip2" data-q="'+s+'">'+s+'</button>'}).join("")+'</div>'}
-function searchHits(q){var r=[];vP().forEach(function(x,i){var c=cat(x.c),n=norm(x.n),cn=norm(c?c.n:""),s=n.indexOf(q)>-1?0:cn.indexOf(q)>-1?1:norm(x.d+" "+(x.v||[]).join(" ")).indexOf(q)>-1?2:-1;if(s>-1)r.push([s,i,x])});return r.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(a){return a[2]})}
+function sWords(s){return norm(s).replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean)}
+function ed1(a,b){if(a===b)return true;var la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;var i=0,j=0,e=0;while(i<la&&j<lb){if(a[i]===b[j]){i++;j++}else{if(++e>1)return false;if(la>lb)i++;else if(lb>la)j++;else{i++;j++}}}return e+(la-i)+(lb-j)<=1}
+function wScore(t,ws,fz){var b=0;for(var i=0;i<ws.length;i++){var w=ws[i],s=w===t?3:w.indexOf(t)===0?2:fz&&t.length>=5&&(ed1(t,w)||(w.length>t.length&&ed1(t,w.slice(0,t.length))))?1:0;if(s){s=s*(i===0?1.25:1);if(s>b)b=s}}return b}
+function searchHits(q){var ts=sWords(q);searchHits.fz=false;if(!ts.length)return [];var qc=ts.join("");
+function run(fz){var r=[];vP().forEach(function(x,ix){var c=cat(x.c),nw=sWords(x.n),cw=sWords(c?c.n:""),dw=sWords((x.d||"")+" "+(x.ld||"")+" "+(x.v||[]).join(" ")+" "+(x.s||[]).map(function(r){return r.v}).join(" ")),idc=String(x.id).toLowerCase().replace(/[^a-z0-9]/g,""),tot=0;
+if(qc.length>=4&&/\d/.test(qc)&&idc.indexOf(qc)===0)tot=100;else for(var i=0;i<ts.length;i++){var t=ts[i],sc=Math.max(wScore(t,nw,fz)*10,wScore(t,cw,fz)*9,wScore(t,dw,fz)*3);if(!sc){tot=0;break}tot+=sc}
+if(tot>0)r.push([tot,ix,x])});return r}
+var r=run(false);if(!r.length){r=run(true);searchHits.fz=r.length>0}
+return r.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]}).map(function(a){return a[2]})}
 function renderSrch(){var raw=$("q").value.trim(),q=norm(raw),h=crumbs([["Wyszukiwanie"]]);
 if(!q){$("srch").innerHTML=h+'<h1>Wyszukiwanie</h1>'+emptyState(ui("search"),"Wpisz nazwę produktu w wyszukiwarkę na górze strony albo wybierz podpowiedź.",sugg());return}
 var hits=searchHits(q);
 h+='<h1>Wyniki dla „'+esc(raw)+'”</h1>';
-h+=hits.length?'<p class="lead2">Znaleźliśmy '+nProd(hits.length)+'.</p><div class="grid">'+hits.map(function(x){return card(x,1,2)}).join("")+'</div>':emptyState(ui("search"),"Nic nie znaleźliśmy. Sprawdź pisownię albo wybierz podpowiedź.",sugg());
+h+=hits.length?'<p class="lead2">Znaleźliśmy '+nProd(hits.length)+(searchHits.fz?' o podobnej nazwie':'')+'.</p><div class="grid">'+hits.map(function(x){return card(x,1,2)}).join("")+'</div>':emptyState(ui("search"),"Nic nie znaleźliśmy. Sprawdź pisownię albo wybierz podpowiedź.",sugg());
 $("srch").innerHTML=h}
 var qT=null;
 function doSearch(){if(location.hash==="#szukaj")renderSrch();else sgRender()}
@@ -1356,12 +1404,27 @@ if(vs.length&&!out(x))h+='<fieldset class="vf"><legend id="vleg">'+esc(x.vn||"Wa
 if(vs.length&&!out(x)&&/rozmiar/i.test(x.vn||""))h+='<p class="hint vhelp">Nie wiesz, jaki rozmiar wybrać? <a class="lnk" href="#kontakt">Napisz do nas</a> – podamy wymiary.</p>';
 h+='<div class="buy">'+(out(x)?'<button type="button" class="cta addb" disabled>Chwilowo niedostępny</button>':'<div class="qty2" role="group" aria-label="Ilość"><button type="button" data-qd="-1" aria-label="Mniej sztuk">'+ui("minus")+'</button><span id="pq2" aria-live="polite">'+pdpSel.q+'</span><button type="button" data-qd="1" aria-label="Więcej sztuk">'+ui("plus")+'</button></div><button type="button" class="cta addb" data-pdp="'+x.id+'">Dodaj do koszyka</button>')+'</div><p class="err" id="pverr" role="alert"></p>'+favText(x);
 h+='<ul class="perks">'+(FREE>0?'<li>Darmowa dostawa od '+zl(FREE)+'</li>':'')+'<li>Odbiór w sklepie: '+esc(addrText())+'</li><li>14 dni na zwrot zakupów z internetu</li></ul>';
-if(x.ld)h+='<div class="ld"><h2>Opis</h2>'+x.ld.split(/\n+/).map(function(p){return '<p>'+esc(p)+'</p>'}).join("")+'</div>';
-if(x.s&&x.s.length)h+='<div class="ld"><h2>Specyfikacja</h2><table class="tb spec"><tbody>'+x.s.map(function(r){return '<tr><th scope="row">'+esc(r.k)+'</th><td>'+esc(r.v)+'</td></tr>'}).join("")+'</tbody></table></div>';
+h+=pdpInfo(x);
 h+='<p class="small2">Kod produktu: '+esc(x.id)+'</p></div></div>';
 var rel=vP().filter(function(p){return p.c===x.c&&p.id!==x.id});if(rel.length<4)rel=rel.concat(featList().filter(function(p){return p.c!==x.c}));rel=rel.slice(0,8);
 if(rel.length)h+='<section class="rel" aria-labelledby="relh"><div class="shrow"><h2 class="sh" id="relh">Może Ci się spodobać</h2></div><div class="car"><button type="button" class="arr prev" aria-label="Przewiń w lewo">'+ui("left")+'</button><div class="track" id="relt">'+rel.map(function(p){return card(p,1)}).join("")+'</div><button type="button" class="arr next" aria-label="Przewiń w prawo">'+ui("right")+'</button></div></section>';
-$("pdp").innerHTML=h+sbuyHtml(x);requestAnimationFrame(function(){carUpd($("relt"))});watchBuy()}
+$("pdp").innerHTML=h+sbuyHtml(x);requestAnimationFrame(function(){carUpd($("relt"))});watchBuy();gFit();ldSet(x)}
+var FOOD=["paprykarz","krowki","pierniki","czekolada"];
+function acc(t,b,open){return '<details class="acc"'+(open?' open':'')+'><summary>'+esc(t)+'</summary><div class="accb">'+b+'</div></details>'}
+function pdpInfo(x){var rows=(x.s||[]).filter(function(r){return r.k&&r.v}).map(function(r){return [r.k,r.v]}),has=function(k){return rows.some(function(r){return norm(r[0])===norm(k)})},food=FOOD.indexOf(x.c)>-1||(x.c==="zestawy"&&/paprykar|krówk|krowk|piernik|czekolad/i.test(x.d||"")),m=String(x.n).match(/(\d+(?:[.,]\d+)?)\s?(kg|g|ml|l)\b/i),h="",info;
+if(food&&m&&!has("Masa netto"))rows.unshift(["Masa netto",m[1]+" "+m[2].toLowerCase()]);
+if(x.v&&x.v.length)rows.push([/rozmiar/i.test(x.vn||"")?"Dostępne rozmiary":"Dostępne warianty",x.v.join(", ")]);
+info=rows.length?'<table class="tb spec"><tbody>'+rows.map(function(r){return '<tr><th scope="row">'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join("")+'</tbody></table>':'';
+if(food&&!has("Skład"))info+='<p>Pełny skład, alergeny i wartości odżywcze znajdziesz na etykiecie. Masz pytanie przed zakupem? <a class="lnk" href="#kontakt">Napisz do nas</a>.</p>';
+if(x.ld)h+=acc("Opis",x.ld.split(/\n+/).map(function(p){return '<p>'+esc(p)+'</p>'}).join(""),true);
+if(info)h+=acc(food?"Skład i informacje o produkcie":"Informacje o produkcie",info,!x.ld);
+h+=acc("Dostawa i zwroty",'<ul class="ol">'+SHIP.map(function(s){return '<li>'+esc(s.n)+': '+(s.p?zl(s.p)+(s.free&&FREE>0?' (0 zł od '+zl(FREE)+')':''):'0 zł')+', '+esc(s.t)+'</li>'}).join("")+'</ul><p>Masz 14 dni na zwrot zakupów z internetu.'+(food?' Prawo zwrotu nie obejmuje żywności, której opakowanie otwarto po dostarczeniu.':'')+' <a class="lnk" href="#zwroty">Zasady zwrotów</a></p>',false);
+return '<div class="pacc">'+h+'</div>'}
+function gFit(){var g=$("gimg");if(!g)return;var f=function(){g.classList.toggle("sd",!!g.naturalWidth&&g.naturalWidth<g.clientWidth*.98)};g.onload=f;if(g.complete)f()}
+function ldSet(x){var e=$("ldp");if(!x){if(e)e.parentNode.removeChild(e);return}if(!e){e=document.createElement("script");e.type="application/ld+json";e.id="ldp";document.head.appendChild(e)}
+var s=imgSrc(x),c=cat(x.c),base=location.href.split("#")[0],o={"@context":"https://schema.org","@type":"Product",name:x.n,sku:x.id,category:c?c.n:undefined,description:x.d||undefined,image:s?new URL(s,location.href).href:undefined,offers:{"@type":"Offer",price:Number(x.p).toFixed(2),priceCurrency:"PLN",availability:"https://schema.org/"+(out(x)?"OutOfStock":"InStock"),url:base+"#p-"+x.id,seller:{"@type":"Organization",name:"Made in Szczecin"}}};
+e.textContent=JSON.stringify(o)}
+function setMeta(d){var m=document.querySelector('meta[name="description"]');if(!m)return;if(!setMeta.d0)setMeta.d0=m.getAttribute("content");m.setAttribute("content",d||setMeta.d0)}
 function sbuyHtml(x){if(out(x))return "";return '<div class="sbuy" id="sbuy" hidden><div class="sbt"><span class="sbn">'+esc(x.n)+'</span><span class="sbp">'+zl(x.p)+'</span></div><button type="button" class="cta" data-act="sbuy">Do koszyka</button></div>'}
 var sbRaf=0;
 function sbCheck(){sbRaf=0;var s=$("sbuy"),b=document.querySelector("#pdp .buy"),show=!!(s&&b&&!$("pdp").hidden&&b.getBoundingClientRect().bottom<0);if(s)s.hidden=!show;document.body.classList.toggle("sb",show)}
@@ -1373,7 +1436,7 @@ function pickImg(i){var x=prod(pdpSel.id),ims=pimgs(x),im=$("gimg");if(!im||!ims
 Array.prototype.forEach.call(document.querySelectorAll("#pdp .gt"),function(b){b.setAttribute("aria-pressed",+b.dataset.gi===i)});
 if(RM){im.src=ims[i];return}im.classList.add("fade");setTimeout(function(){im.src=ims[i];im.classList.remove("fade")},160)}
 function setQty(d){var x=prod(pdpSel.id),max=x&&x.st!=null?Math.max(1,x.st):99;pdpSel.q=Math.min(max,Math.max(1,pdpSel.q+d));$("pq2").textContent=pdpSel.q;if(d>0&&pdpSel.q===max&&x.st!=null)toast("Mamy "+x.st+" szt. tego produktu.")}
-function addFromPdp(b){var x=prod(b.dataset.pdp);if(x.v&&x.v.length&&!pdpSel.v){err("pverr","Wybierz: "+(x.vn||"wariant").toLowerCase()+".");var f=document.querySelector("#pdp .vopt");if(f)f.focus();return}
+function addFromPdp(b){var x=prod(b.dataset.pdp);if(x.v&&x.v.length&&!pdpSel.v){err("pverr","Wybierz "+(x.vn||"wariant").toLowerCase()+".");var f=document.querySelector("#pdp .vopt");if(f)f.focus();return}
 err("pverr","");addCart(ckey(x.id,pdpSel.v),pdpSel.q,b)}
 
 /* ---------- koszyk ---------- */
@@ -1397,45 +1460,51 @@ function xsHtml(){var inC={};Object.keys(cart).forEach(function(k){var x=byKey(k
 var seen={},l=vP().filter(function(p){return !inC[p.id]&&!out(p)&&!(p.v&&p.v.length)}).sort(function(a,b){return (imgSrc(b)?1:0)-(imgSrc(a)?1:0)||(inC["c:"+a.c]?1:0)-(inC["c:"+b.c]?1:0)||a.p-b.p}).filter(function(p){if(seen[p.c])return false;seen[p.c]=1;return true}).slice(0,3);
 if(!l.length)return "";
 return '<section class="xs" aria-labelledby="xsh"><h3 id="xsh">Dorzuć do paczki</h3><ul>'+l.map(function(p){return '<li><a class="xsa" href="#p-'+p.id+'" tabindex="-1" aria-hidden="true">'+thumb(p)+'</a><div class="xst"><a class="pl" href="#p-'+p.id+'">'+esc(p.n)+'</a><span>'+zl(p.p)+'</span></div><button type="button" class="add sm" data-id="'+p.id+'" aria-label="Dodaj do koszyka: '+esc(p.n)+'">Dodaj</button></li>'}).join("")+'</ul></section>'}
-function rmCart(k){if(!cart[k])return;var q=cart[k];delete cart[k];renderCart();if(!$("checkout").hidden)renderCheckout();toast("Usunięto z koszyka.",{label:"Cofnij",fn:function(){cart[k]=q;renderCart();if(!$("checkout").hidden)renderCheckout()}});if(!Object.keys(cart).length&&document.body.classList.contains("open"))$("closeCart").focus()}
+function rmCart(k){if(!cart[k])return;var q=cart[k],rix=Object.keys(cart).indexOf(k);delete cart[k];renderCart();if(!$("checkout").hidden)renderCheckout();toast("Usunięto z koszyka.",{label:"Cofnij",fn:function(){cart[k]=q;renderCart();if(!$("checkout").hidden)renderCheckout()}});if(document.body.classList.contains("open"))cartFocus(rix)}
+function cartFocus(ix){var pls=$("items").querySelectorAll(".it a.pl");if(pls.length)pls[Math.min(ix,pls.length-1)].focus();else $("closeCart").focus()}
 function added(b){if(!b||!b.classList)return;if(b._t)clearTimeout(b._t);else b._h=b.innerHTML;b.classList.add("ok");b.innerHTML=b.classList.contains("addb")?"Dodano do koszyka":"Dodano";b._t=setTimeout(function(){b.classList.remove("ok");b.innerHTML=b._h;b._t=null},1500)}
 function addCart(k,q,btn,quiet){q=q||1;var x=byKey(k);if(!x)return;
 if(x.st!=null&&x.st!==""&&inCartOf(x.id)+q>x.st){var left=x.st-inCartOf(x.id);return toast(left>0?"Możesz dodać jeszcze "+left+" szt. tego produktu.":"Mamy tylko "+x.st+" szt. i wszystkie są już w koszyku.")}
 cart[k]=(cart[k]||0)+q;renderCart(true);
-if(!quiet){toast(q>1?"Dodano do koszyka: "+q+" szt.":"Dodano do koszyka.",document.body.classList.contains("open")?null:{label:"Zobacz koszyk",fn:function(){setOpen(true)}});added(btn)}}
+if(!quiet){if(!document.body.classList.contains("open"))toast(q>1?"Dodano do koszyka: "+q+" szt.":"Dodano do koszyka.",{label:"Zobacz koszyk",fn:function(){setOpen(true)}});added(btn)}}
 function toast(t,a){var e=$("toast");clearTimeout(toast.t);e.innerHTML='<span>'+esc(t)+'</span>'+(a?'<button type="button" id="tact">'+esc(a.label)+'</button>':'');e.classList.toggle("hasact",!!a);e.classList.add("on");toast.fn=a?a.fn:null;
-toast.t=setTimeout(function(){e.classList.remove("on","hasact");toast.fn=null},a?6000:2600)}
+toast.t=setTimeout(function(){e.classList.remove("on","hasact");toast.fn=null},a?5000:2600)}
 /*BLOG_INFO*/
 
 /* ---------- nawigacja między widokami ---------- */
-var VIEWS=["home","catv","srch","favv","pdp","about","blog","post","acct","panel","checkout","info"],curKey=null;
+var VIEWS=["home","catv","srch","favv","pdp","about","blog","post","acct","panel","checkout","info"],curKey=null,coOid=null;
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+var svT=0;window.addEventListener("scroll",function(){clearTimeout(svT);svT=setTimeout(function(){try{history.replaceState({y:Math.round(window.scrollY)},"")}catch(e){}},150)},{passive:true});
 var TITLES={about:"O nas",blog:"Blog",acct:"Moje konto",panel:"Panel sklepu",checkout:"Kasa",srch:"Wyszukiwanie",favv:"Ulubione"};
-function route(keep){var h=decodeURIComponent(location.hash.slice(1)),v="home",arg=null;
+function route(keep){var h=decodeURIComponent(location.hash.slice(1)),v="home",arg=null,sy=(history.state&&history.state.y)||0;
 var c=vC().filter(function(k){return k.k===h})[0];
 if(c){v="catv";arg=c}
 else if(h==="produkty")v="catv";
 else if(h.indexOf("p-")===0){v="pdp";arg=vP().filter(function(x){return x.id===h.slice(2)})[0]||null}
 else if(h.indexOf("blog-")===0){arg=BLOG.filter(function(b){return "blog-"+b.k===h})[0];if(arg)v="post"}
 else if(h==="onas")v="about";else if(h==="blog")v="blog";else if(h==="konto")v="acct";else if(h==="panel")v="panel";else if(h==="kasa")v="checkout";else if(h==="szukaj")v="srch";else if(h==="ulubione")v="favv";
+else if(h.indexOf("zamowienie-")===0){v="checkout";arg=h.slice(11)}
 else if(INFO.hasOwnProperty(h)){v="info";arg=h}
 if(v!=="panel"&&slideOpen()){if(slideDirty()){history.replaceState(null,"","#panel");showGuard();return}closeSlide(true)}
 VIEWS.forEach(function(id){$(id).hidden=id!==v});
 if(v!=="srch"&&$("q").value&&document.activeElement!==$("q"))$("q").value="";
-if(v!=="pdp")stopBuy();
+if(v!=="pdp"){stopBuy();ldSet(null)}
+coOid=v==="checkout"&&arg?arg:null;document.body.classList.toggle("vco",v==="checkout");
 document.body.classList.toggle("adm",v==="panel");
-if(keep!==true){setOpen(false,true);setMenu(false,true);ddSet(false);sgClose()}
+if(keep!==true){setOpen(false,true);setMenu(false,true);ddSet(false);sgClose();var tt=$("toast");if(tt.classList.contains("hasact")){tt.classList.remove("on","hasact");toast.fn=null}}
 navMode=v==="catv"?(c?"cat":"all"):v==="pdp"?"pdp":"";
 navKey=c?c.k:v==="catv"?"produkty":v==="pdp"&&arg?arg.c:v==="about"?"onas":(v==="blog"||v==="post")?"blog":v==="info"?h:"";
 markNav();
 if(v==="catv")renderCatv(c||null);else if(v==="pdp")renderPdp(arg);else if(v==="post")renderPost(arg);else if(v==="acct")renderAcct();else if(v==="panel")renderPanel();else if(v==="checkout")renderCheckout();else if(v==="info")renderInfo(h);else if(v==="srch")renderSrch();else if(v==="favv")renderFavv();
-document.title=(v==="catv"?(c?c.n:"Wszystkie produkty"):v==="pdp"?(arg?arg.n:"Produkt niedostępny"):v==="post"?arg.n:v==="info"?INFO[h].n:TITLES[v]||"")+(v==="home"?"Made in Szczecin – pamiątki i smaki ze Szczecina":" – Made in Szczecin");
+document.title=(v==="checkout"&&arg?"Zamówienie "+arg:v==="catv"?(c?c.n:"Wszystkie produkty"):v==="pdp"?(arg?arg.n:"Produkt niedostępny"):v==="post"?arg.n:v==="info"?INFO[h].n:TITLES[v]||"")+(v==="home"?"Made in Szczecin – pamiątki i smaki ze Szczecina":" – Made in Szczecin");
+setMeta(v==="pdp"&&arg?(arg.d?arg.d+" ":"")+arg.n+" – "+zl(arg.p)+". Made in Szczecin, ul. Sienna 11.":v==="catv"&&c&&c.d?c.d+" Sklep Made in Szczecin.":v==="post"?arg.lead:null);
 if(v==="home")requestAnimationFrame(function(){carUpd($("feat"));carUpd($("news"))});
 if(keep===true)return;
 var key=v+"|"+h,el=$(v);
 if(key!==curKey&&!RM&&v!=="home"){el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter")}
 curKey=key;
-if(v==="home"&&h&&$(h)&&h!=="tresc"){$(h).scrollIntoView();return}
-window.scrollTo(0,0);
+if(v==="home"&&h&&$(h)&&h!=="tresc"&&!sy){$(h).scrollIntoView();return}
+window.scrollTo(0,sy);
 if(v!=="home"&&v!=="panel"&&document.activeElement!==$("q")){var t=el.querySelector("h1");if(t){t.setAttribute("tabindex","-1");t.focus({preventScroll:true})}}}
 
 var BLOG=[
@@ -1461,11 +1530,11 @@ function renderPost(b){$("postc").innerHTML=crumbs([["Blog","blog"],[b.n]]);$("p
 function postX(b){var c=b.c?cat(b.c):null;if(!c||vC().indexOf(c)<0)return '<p><a class="cta" href="#produkty">Zobacz produkty</a></p>';
 var l=vP().filter(function(p){return p.c===c.k}).sort(function(x,y){return (imgSrc(y)?1:0)-(imgSrc(x)?1:0)}).slice(0,4);
 return (l.length?'<section class="prel" aria-labelledby="prelh"><h2 id="prelh">W naszym sklepie</h2><div class="grid">'+l.map(function(p){return card(p,0,3)}).join("")+'</div></section>':'')+'<p class="pcta"><a class="cta" href="#'+c.k+'">Zobacz kategorię: '+esc(c.n)+'</a></p>'}
-function company(){return esc(SHOP.firm||"[nazwa firmy]")+', '+esc(addrText())+', NIP: '+esc(SHOP.nip||"[uzupełnij]")+(SHOP.email?', e-mail: '+esc(SHOP.email):'')+(SHOP.phone?', tel. '+esc(SHOP.phone):'')}
+function company(){return esc(SHOP.firm||"Made in Szczecin")+', '+esc(addrText())+(SHOP.nip?', NIP: '+esc(SHOP.nip):'')+(SHOP.email?', e-mail: '+esc(SHOP.email):'')+(SHOP.phone?', tel. '+esc(SHOP.phone):'')}
 var PV='<p class="pvn">Twoje dane wykorzystamy tylko do odpowiedzi na wiadomość. Więcej w <a class="lnk" href="#prywatnosc">polityce prywatności</a>.</p>';
 var INFO={
 dostawa:{n:"Dostawa i płatności",h:function(){return '<table class="tb"><thead><tr><th scope="col">Dostawa</th><th scope="col">Koszt</th><th scope="col">Czas</th></tr></thead><tbody>'+SHIP.map(function(s){return '<tr><td>'+s.n+'</td><td>'+(s.p?zl(s.p)+(s.free&&FREE>0?' (0 zł od '+zl(FREE)+')':''):'0 zł')+'</td><td>'+s.t+'</td></tr>'}).join("")+'</tbody></table><h2>Płatności</h2><p>'+PAYS.map(function(p){return p.n}).join(", ")+'.</p><h2>Wysyłka za granicę</h2><p>Wysyłamy też do Niemiec i innych krajów UE. Napisz do nas, a policzymy koszt przesyłki.</p><p class="note">Ceny dostawy i czasy realizacji są przykładowe – do potwierdzenia przed startem sklepu.</p>'}},
-zwroty:{n:"Zwroty i reklamacje",h:function(){return '<h2>Odstąpienie od umowy</h2><p>Kupując przez internet, masz 14 dni na odstąpienie od umowy bez podawania przyczyny. Zwracamy płatność, w tym koszt najtańszej zwykłej dostawy, najpóźniej w ciągu 14 dni od otrzymania Twojego oświadczenia.</p><p>Prawo odstąpienia może nie przysługiwać w przypadkach wymienionych w art. 38 ustawy o prawach konsumenta, np. dla żywności w zapieczętowanym opakowaniu, które otwarto po dostarczeniu.</p><div class="box" id="wbox"><h2>Odstąp od umowy tutaj</h2><p>Masz konto? Zrób to w zakładce <a class="lnk" href="#konto">Moje konto</a>. Bez konta wpisz numer zamówienia i e-mail.</p>'+fld("wn","Numer zamówienia",'<input id="wn" placeholder="np. Z-1001" autocomplete="off">')+fld("we","E-mail podany przy zamówieniu",'<input id="we" type="email" autocomplete="email">')+'<button type="button" class="cta" data-act="wdg">Odstąp od umowy</button></div><h2>Reklamacje</h2><p>Jeśli produkt jest niezgodny z umową, napisz do nas. Na reklamację odpowiadamy w ciągu 14 dni.</p>'}},
+zwroty:{n:"Zwroty i reklamacje",h:function(){return '<h2>Odstąpienie od umowy</h2><p>Kupując przez internet, masz 14 dni na odstąpienie od umowy bez podawania przyczyny. Zwracamy płatność, w tym koszt najtańszej zwykłej dostawy, najpóźniej w ciągu 14 dni od otrzymania Twojego oświadczenia.</p><p>Prawo odstąpienia może nie przysługiwać w przypadkach wymienionych w art. 38 ustawy o prawach konsumenta, np. dla żywności w zapieczętowanym opakowaniu, które otwarto po dostarczeniu.</p><div class="box" id="wbox"><h2>Odstąp od umowy tutaj</h2><p>Masz konto? Zrób to w zakładce <a class="lnk" href="#konto">Moje konto</a>. Bez konta wpisz numer zamówienia i e-mail.</p>'+fld("wn","Numer zamówienia",'<input id="wn" placeholder="np. Z-1001" autocomplete="off">')+fld("we","E-mail podany przy zamówieniu",'<input id="we" type="email" autocomplete="email">')+'<button type="button" class="cta" data-act="wdg">Odstąp od umowy</button></div><h2>Reklamacje</h2><p>Jeśli produkt jest niezgodny z umową, napisz do nas przez <a class="lnk" href="#kontakt">formularz kontaktowy</a>'+(SHOP.email?' albo na adres <a class="lnk" href="mailto:'+esc(SHOP.email)+'">'+esc(SHOP.email)+'</a>':'')+'. Na reklamację odpowiadamy w ciągu 14 dni.</p><p>Zwroty i reklamowane produkty wysyłaj na adres: <b>Made in Szczecin, '+esc(addrText())+'</b>.</p>'}},
 regulamin:{n:"Regulamin sklepu",h:function(){return '<p class="note">Wersja robocza – treść regulaminu przygotuje prawnik lub sprawdzony wzór dla sklepów internetowych.</p><ol class="ol"><li>Dane sprzedawcy: '+company()+'</li><li>Rodzaj i zakres usług świadczonych drogą elektroniczną, wymagania techniczne</li><li>Zasady składania zamówień i zawarcia umowy</li><li>Ceny, promocje i informacja o najniższej cenie z 30 dni przed obniżką</li><li>Dostawa i płatności</li><li>Prawo odstąpienia od umowy (14 dni), wyjątki z art. 38 i formularz odstąpienia</li><li>Reklamacje i niezgodność towaru z umową</li><li>Pozasądowe sposoby rozwiązywania sporów</li><li>Postanowienia końcowe</li></ol>'}},
 prywatnosc:{n:"Polityka prywatności",h:function(){return '<p class="note">Wersja robocza do uzupełnienia zgodnie z RODO.</p><ol class="ol"><li>Administrator danych: '+company()+'</li><li>Cele i podstawy przetwarzania (realizacja zamówień, konto klienta, newsletter, księgowość, odpowiedź na wiadomości)</li><li>Odbiorcy danych (firmy kurierskie, operator płatności, biuro rachunkowe, hosting)</li><li>Okres przechowywania danych</li><li>Prawa osoby, której dane dotyczą</li><li>Pliki cookies i pamięć przeglądarki</li></ol>'}},
 kontakt:{n:"Kontakt",h:function(){return '<div class="two"><div class="box"><img class="kimg" src="'+IMG.store+'" alt="Witryna sklepu Made in Szczecin przy ul. Siennej 11" loading="lazy"><h2>Sklep stacjonarny</h2><p><b>Made in Szczecin</b><br>'+esc(addrText())+'</p>'+(SHOP.hours?'<p><b>Godziny otwarcia</b><br>'+hoursHtml()+'</p>':'')+(SHOP.email||SHOP.phone?'<p>'+(SHOP.email?'E-mail: <a class="lnk" href="mailto:'+esc(SHOP.email)+'">'+esc(SHOP.email)+'</a>':'')+(SHOP.email&&SHOP.phone?'<br>':'')+(SHOP.phone?'Telefon: <a class="lnk" href="'+telHref(SHOP.phone)+'">'+esc(SHOP.phone)+'</a>':'')+'</p>':'')+'<p><a class="lnk" href="'+mapUrl()+'" target="_blank" rel="noopener">Pokaż na mapie</a></p></div><div class="box" id="cbox"><h2>Napisz do nas</h2>'+fld("cn","Imię",'<input id="cn" autocomplete="name">')+fld("ce","E-mail",'<input id="ce" type="email" autocomplete="email">')+fld("cm","Wiadomość",'<textarea id="cm" rows="4"></textarea>')+'<button type="button" class="cta" data-act="msg">Wyślij wiadomość</button>'+PV+'</div></div>'}},
@@ -1493,12 +1562,15 @@ function shipCost(s,sub){return s.free&&FREE>0&&sub>=FREE?0:s.p}
 function cfv(k){return chk.f[k]!=null?chk.f[k]:""}
 function cfI(id,lab,attrs,hint){return fld(id,lab,'<input id="'+id+'" data-cf="'+id+'" value="'+esc(cfv(id))+'" '+(attrs||"")+'>',{hint:hint})}
 function okPhone(t){var d=String(t).replace(/[\s-]/g,"").replace(/^(\+48|0048)/,"");return /^\d{9}$/.test(d)}
-function okNip(n){n=String(n).replace(/[\s-]/g,"");if(!/^\d{10}$/.test(n))return false;var w=[6,5,7,2,3,4,5,6,7],s=0;for(var i=0;i<9;i++)s+=w[i]*+n[i];return s%11===+n[9]}
+function nipNorm(n){return String(n||"").replace(/\s/g,"").toUpperCase().replace(/^PL/,"").replace(/[^0-9]/g,"")}
+function okMob(t){var d=String(t).replace(/[\s-]/g,"").replace(/^(\+48|0048)/,"");return /^(45|5[0137]|6[069]|7[2389]|88)\d{7}$/.test(d)}
+function okNip(n){n=nipNorm(n);if(!/^\d{10}$/.test(n))return false;var w=[6,5,7,2,3,4,5,6,7],s=0;for(var i=0;i<9;i++)s+=w[i]*+n[i];return s%11===+n[9]}
 function fmtPc(v){var m=String(v).trim().match(/^(\d{2})-?(\d{3})$/);return m?m[1]+"-"+m[2]:null}
 function renderCheckout(){var h='<h1>Kasa</h1>'+NOTE;
+if(coOid){var od=DB.orders.filter(function(o){return o.id===coOid})[0];$("chb").innerHTML=od?'<h1>Dziękujemy za zamówienie</h1>'+NOTE+doneHtml(od):'<h1>Zamówienie '+esc(coOid)+'</h1>'+emptyState(null,"Nie znaleźliśmy tego zamówienia w tej przeglądarce.",'<a class="cta" href="#produkty">Wróć do sklepu</a>');return}
 if(chk.done&&!Object.keys(cart).length){$("chb").innerHTML='<h1>Dziękujemy za zamówienie</h1>'+NOTE+doneHtml(chk.done);return}chk.done=null;
 if(!Object.keys(cart).length){$("chb").innerHTML=h+emptyState(null,"Koszyk jest pusty.",'<a class="cta" href="#produkty">Wybierz produkty</a>');return}
-var u=me()||{};if(u.name&&chk.f.kn==null)chk.f.kn=u.name;if(u.email&&chk.f.ke==null)chk.f.ke=u.email;
+var u=me()||{};if(u.name&&chk.f.kn==null)chk.f.kn=u.name;if(u.email&&chk.f.ke==null)chk.f.ke=u.email;[["kt","tel"],["ka","street"],["kpc","pc"],["kc","city"]].forEach(function(m){if(u[m[1]]&&chk.f[m[0]]==null)chk.f[m[0]]=u[m[1]]});
 h+='<div class="cotop"><span><span id="kcnt"></span>, razem <b id="ktot2"></b></span><button type="button" class="lnkb" data-act="gosum">Zobacz podsumowanie</button></div><div class="two co"><div class="cof">';
 h+='<section class="box" aria-labelledby="ck1"><h2 id="ck1">1. Dostawa</h2><div class="opts" role="radiogroup" aria-labelledby="ck1">'+SHIP.map(function(s){return '<label class="opt"><input type="radio" name="ship" value="'+s.k+'"'+(chk.s===s.k?' checked':'')+'><span>'+esc(s.n)+'<small>'+s.t+'</small></span><b id="sc-'+s.k+'"></b></label>'}).join("")+'</div><p class="shint" id="shint"></p><div id="shipx"></div></section>';
 h+='<section class="box" aria-labelledby="ck2"><h2 id="ck2">2. Dane kontaktowe</h2>'+(me()?'':'<p class="note">Kupujesz bez konta. Masz konto? <a class="lnk" href="#konto">Zaloguj się</a>.</p>')+cfI("kn","Imię i nazwisko",'autocomplete="name"')+'<div class="grid2">'+cfI("ke","E-mail",'type="email" autocomplete="email"')+cfI("kt","Telefon",'type="tel" autocomplete="tel" placeholder="np. 600 100 200"','<span id="kth"></span>')+'</div>'+
@@ -1565,27 +1637,38 @@ function lkChange(){chk.lk=null;$("shipx").innerHTML=lkHtml();var f=$("lkq");if(
 function placeOrder(){var f=function(k){return String(cfv(k)).trim()},bad=[],s=SHIP.filter(function(x){return x.k===chk.s})[0];
 if(chk.s==="paczkomat"&&!chk.lk)bad.push(["lkq","Wybierz paczkomat, do którego wyślemy paczkę."]);
 if(chk.s==="kurier"){if(!f("ka"))bad.push(["ka","Podaj ulicę i numer domu."]);if(!fmtPc(f("kpc")))bad.push(["kpc","Wpisz kod pocztowy w formacie 00-000."]);if(!f("kc"))bad.push(["kc","Podaj miasto."])}
-if(!f("kn"))bad.push(["kn","Podaj imię i nazwisko."]);
+if(!/\S+\s+\S+/.test(f("kn")))bad.push(["kn","Podaj imię i nazwisko."]);
 if(!okEmail(f("ke")))bad.push(["ke","Podaj adres e-mail, np. jan@example.com."]);
-if(chk.s!=="odbior"&&!okPhone(f("kt")))bad.push(["kt","Podaj numer telefonu, 9 cyfr."]);else if(f("kt")&&!okPhone(f("kt")))bad.push(["kt","Numer telefonu powinien mieć 9 cyfr."]);
-if(chk.inv){if(!f("kfn"))bad.push(["kfn","Podaj nazwę firmy."]);if(!okNip(f("kfnip")))bad.push(["kfnip","Sprawdź NIP. Powinien mieć 10 cyfr."]);if(!f("kfa"))bad.push(["kfa","Podaj adres firmy."])}
+if(chk.s!=="odbior"&&!okPhone(f("kt")))bad.push(["kt","Podaj numer telefonu, 9 cyfr."]);else if(f("kt")&&!okPhone(f("kt")))bad.push(["kt","Numer telefonu powinien mieć 9 cyfr."]);else if(chk.s==="paczkomat"&&!okMob(f("kt")))bad.push(["kt","Podaj numer komórkowy – InPost wyśle na niego SMS z kodem odbioru."]);
+if(chk.inv){if(!f("kfn"))bad.push(["kfn","Podaj nazwę firmy."]);if(nipNorm(f("kfnip")).length!==10)bad.push(["kfnip","NIP powinien mieć 10 cyfr."]);else if(!okNip(f("kfnip")))bad.push(["kfnip","Sprawdź NIP – cyfra kontrolna się nie zgadza."]);if(!f("kfa"))bad.push(["kfa","Podaj adres firmy."])}
 if(!$("kreg").checked)bad.push(["kreg","Zaakceptuj regulamin, aby złożyć zamówienie."]);
 err("kerr",bad.length?"Popraw pola zaznaczone na czerwono.":"");showErr(bad,$("chb"));if(bad.length)return;
 var it=Object.keys(cart).map(function(k){var p=byKey(k);return{n:label(k),q:cart[k],p:p.p,id:p.id}}),sub=subtotal(),sc=shipCost(s,sub),u=me(),lk=chk.lk;
 var addr=chk.s==="kurier"?f("ka")+", "+fmtPc(f("kpc"))+" "+f("kc"):chk.s==="paczkomat"?(lk.t||"Paczkomat")+" "+lk.n+(lk.a?", "+lk.a:""):"Odbiór w sklepie";
-var o={id:"Z-"+(1001+DB.orders.length),ts:Date.now(),uid:u?u.id:null,g:{name:f("kn"),email:f("ke").toLowerCase(),tel:f("kt"),addr:addr},items:it,ship:{n:s.n,p:sc,k:s.k},pay:PAYS.filter(function(p){return p.k===chk.pay})[0].n,total:sub+sc,st:"Nowe"};
-if(chk.s==="paczkomat")o.lk=lk;if(chk.inv)o.fv={firm:f("kfn"),nip:f("kfnip").replace(/[\s-]/g,""),addr:f("kfa")};if(f("kno"))o.note=f("kno");
-DB.orders.push(o);save();cart={};renderCart();chk.done=o;chk.f.kno="";renderCheckout();window.scrollTo(0,0);toast("Zamówienie złożone. Dziękujemy!")}
-function doneHtml(o){return '<div class="box done"><h2>Zamówienie '+o.id+' zostało przyjęte</h2><p>Potwierdzenie wyślemy na adres <b>'+esc(o.g.email)+'</b>.</p><dl class="odl"><dt>Dostawa</dt><dd>'+esc(o.g.addr)+'</dd><dt>Płatność</dt><dd>'+esc(o.pay)+'</dd><dt>Do zapłaty</dt><dd><b>'+zl(o.total)+'</b></dd></dl>'+(o.lk?'<p>Gdy paczka dotrze do paczkomatu, InPost wyśle SMS z kodem odbioru na numer '+esc(fmtTel(o.g.tel))+'.</p>':'')+'<div class="btns">'+(me()?'<a class="cta" href="#konto">Moje zamówienia</a><a class="cta ghost" href="#produkty">Wróć do sklepu</a>':'<a class="cta" href="#produkty">Wróć do sklepu</a>')+'</div></div>'}
+var o={id:"Z-"+(1001+DB.orders.length),ts:Date.now(),uid:u?u.id:null,g:{name:f("kn"),email:f("ke").toLowerCase(),tel:f("kt"),addr:addr},items:it,ship:{n:s.n,p:sc,k:s.k},pay:PAYS.filter(function(p){return p.k===chk.pay})[0].n,payk:chk.pay,total:sub+sc,st:"Nowe"};
+if(chk.s==="paczkomat")o.lk=lk;if(chk.inv)o.fv={firm:f("kfn"),nip:nipNorm(f("kfnip")),addr:f("kfa")};if(f("kno"))o.note=f("kno");
+DB.orders.push(o);save();cart={};renderCart();chk.done=o;chk.f.kno="";location.hash="zamowienie-"+o.id;toast("Zamówienie złożone. Dziękujemy!")}
+function payKey(o){return o.payk||(PAYS.filter(function(p){return p.n===o.pay})[0]||{}).k||""}
+function fmtBank(b){var d=String(b||"").replace(/\D/g,"");return d.length===26?d.replace(/^(\d{2})(\d{4})(\d{4})(\d{4})(\d{4})(\d{4})(\d{4})$/,"$1 $2 $3 $4 $5 $6 $7"):String(b||"")}
+function doneHtml(o){var pk=payKey(o),sk=o.ship&&o.ship.k,h='<div class="box done"><h2>Zamówienie '+esc(o.id)+' zostało przyjęte</h2><p>Potwierdzenie wyślemy na adres <b>'+esc(o.g.email)+'</b>.</p>';
+h+='<ul class="sit">'+o.items.map(function(i){var x=i.id?prod(i.id):null;return '<li>'+thumb(x)+'<div><span>'+esc(i.n)+'</span><small>'+i.q+' × '+zl(i.p)+'</small></div><b>'+zl(i.p*i.q)+'</b></li>'}).join("")+'</ul>';
+h+='<dl class="odl"><dt>Dostawa</dt><dd>'+esc(o.g.addr)+(o.ship?' ('+zl(o.ship.p)+')':'')+'</dd><dt>Płatność</dt><dd>'+esc(o.pay)+'</dd><dt>Do zapłaty</dt><dd><b>'+zl(o.total)+'</b></dd></dl>';
+if(pk==="przelew")h+='<div class="bank"><h3>Dane do przelewu</h3><dl class="odl"><dt>Odbiorca</dt><dd>'+esc(SHOP.firm||"Made in Szczecin")+', '+esc(addrText())+'</dd><dt>Numer konta</dt><dd>'+(SHOP.bank?'<span class="nrb">'+esc(fmtBank(SHOP.bank))+'</span> <button type="button" class="lnkb" data-act="copy:'+esc(String(SHOP.bank).replace(/\D/g,""))+'">Kopiuj</button>':'wyślemy w e-mailu z potwierdzeniem')+'</dd><dt>Tytuł przelewu</dt><dd>'+esc(o.id)+' <button type="button" class="lnkb" data-act="copy:'+esc(o.id)+'">Kopiuj</button></dd><dt>Kwota</dt><dd><b>'+zl(o.total)+'</b></dd></dl><p class="hint">Paczkę wyślemy, gdy wpłata pojawi się na naszym koncie.</p></div>';
+else if(pk==="sklep")h+='<p>Zapłacisz przy odbiorze w sklepie: '+esc(addrText())+'.</p>';
+else h+='<p class="hint">W działającym sklepie w tym miejscu przejdziesz do płatności ('+esc(o.pay)+'). W wersji demonstracyjnej nic nie płacisz.</p>';
+h+=o.lk?'<p>Gdy paczka dotrze do paczkomatu, InPost wyśle SMS z kodem odbioru na numer '+esc(fmtTel(o.g.tel))+'.</p>':sk==="odbior"?'<p>Napiszemy do Ciebie, gdy zamówienie będzie gotowe do odbioru.</p>':'<p>Gdy wyślemy paczkę, dostaniesz e-mail z numerem przesyłki.</p>';
+return h+'<div class="btns">'+(me()?'<a class="cta" href="#konto">Moje zamówienia</a><a class="cta ghost" href="#produkty">Wróć do sklepu</a>':'<a class="cta" href="#produkty">Wróć do sklepu</a>')+'</div></div>'}
+function wdInfo(){return '<p>Odeślij produkty w ciągu 14 dni na adres: <b>Made in Szczecin, '+esc(addrText())+'</b>. Zwrot płatności otrzymasz najpóźniej w ciągu 14 dni od dnia, w którym otrzymaliśmy Twoje oświadczenie. Możemy go wstrzymać do czasu otrzymania produktów albo dowodu ich odesłania.</p>'}
+function wdDone(o){return '<h2>Odstąpienie przyjęte</h2><p class="okmsg" role="status" tabindex="-1">Przyjęliśmy odstąpienie od umowy dla zamówienia '+esc(o.id)+' z dnia '+dt(o.ts)+'.</p>'+wdInfo()+'<p class="hint">W działającym sklepie potwierdzenie wyślemy też e-mailem.</p>'}
 function fmtTel(t){var d=String(t||"").replace(/\D/g,"");return d.length===9?d.replace(/(\d{3})(\d{3})(\d{3})/,"$1 $2 $3"):t}
 function canWd(o){return ["Nowe","Opłacone","Wysłane","Zrealizowane"].indexOf(o.st)>-1&&Date.now()-o.ts<30*864e5}
 function orderCard(o,x){return '<div class="ord"><div class="oh"><span>'+o.id+', '+dt(o.ts)+'</span><span class="badge2'+(o.st==="Odstąpienie zgłoszone"||o.st==="Anulowane"?' r':'')+'">'+o.st+'</span></div><div>'+o.items.map(function(i){return esc(i.n)+' ×'+i.q}).join(", ")+'</div>'+(o.ship?'<div><small>'+esc(o.g&&o.g.addr&&o.ship.k!=="odbior"?o.g.addr:o.ship.n)+' ('+zl(o.ship.p)+'), '+esc(o.pay)+'</small></div>':'')+'<div><b>'+zl(o.total)+'</b></div>'+(x||"")+'</div>'}
 function wdBox(o){if(!canWd(o))return "";if(wdOpen!==o.id)return '<div><button type="button" class="add ghost" data-act="wd:'+o.id+'">Odstąp od umowy tutaj</button></div>';
 return '<div class="wd"><p>Odstępujesz od umowy dla zamówienia <b>'+o.id+'</b>. Nie musisz podawać przyczyny. Zwrot pieniędzy otrzymasz w ciągu 14 dni od zgłoszenia.</p><button type="button" class="add" data-act="wdc:'+o.id+'">Potwierdź odstąpienie od umowy</button> <button type="button" class="add ghost" data-act="wdx">Anuluj</button></div>'}
 function renderAcct(){var u=me(),h;
-if(!u){h='<h1>Konto</h1>'+NOTE+'<div class="two"><div class="box" id="lbx"><h2>Zaloguj się</h2>'+fld("le","E-mail",'<input id="le" type="email" autocomplete="email">')+fld("lp","Hasło",'<input id="lp" type="password" autocomplete="current-password">')+'<button type="button" class="cta" data-act="login">Zaloguj się</button><button type="button" class="lnkb lfg" data-act="cforgot" aria-expanded="false" aria-controls="lfgt">Nie pamiętasz hasła?</button><p class="hint" id="lfgt" hidden>W wersji demonstracyjnej konto jest zapisane tylko w tej przeglądarce. W działającym sklepie wyślemy na Twój e-mail link do ustawienia nowego hasła.</p></div><div class="box" id="rbx"><h2>Załóż konto</h2>'+fld("rn","Imię i nazwisko",'<input id="rn" autocomplete="name">')+fld("re","E-mail",'<input id="re" type="email" autocomplete="email">')+fld("rp","Hasło (min. 8 znaków)",'<input id="rp" type="password" autocomplete="new-password">')+fld("ra","Adres dostawy (opcjonalnie)",'<textarea id="ra" rows="2" autocomplete="street-address"></textarea>')+'<button type="button" class="cta" data-act="reg">Załóż konto</button><p class="pvn">Dane z konta wykorzystamy tylko do obsługi zamówień. Więcej w <a class="lnk" href="#prywatnosc">polityce prywatności</a>.</p></div></div>'}
+if(!u){h='<h1>Konto</h1>'+NOTE+'<div class="two"><div class="box" id="lbx"><h2>Zaloguj się</h2>'+fld("le","E-mail",'<input id="le" type="email" autocomplete="email">')+fld("lp","Hasło",'<input id="lp" type="password" autocomplete="current-password">')+'<button type="button" class="cta" data-act="login">Zaloguj się</button><button type="button" class="lnkb lfg" data-act="cforgot" aria-expanded="false" aria-controls="lfgt">Nie pamiętasz hasła?</button><p class="hint" id="lfgt" hidden>W wersji demonstracyjnej konto jest zapisane tylko w tej przeglądarce. W działającym sklepie wyślemy na Twój e-mail link do ustawienia nowego hasła.</p></div><div class="box" id="rbx"><h2>Załóż konto</h2>'+fld("rn","Imię i nazwisko",'<input id="rn" autocomplete="name">')+fld("re","E-mail",'<input id="re" type="email" autocomplete="email">')+fld("rp","Hasło (min. 8 znaków)",'<input id="rp" type="password" autocomplete="new-password">')+'<button type="button" class="cta" data-act="reg">Załóż konto</button><p class="pvn">Dane z konta wykorzystamy tylko do obsługi zamówień. Więcej w <a class="lnk" href="#prywatnosc">polityce prywatności</a>.</p></div></div>'}
 else{var os=DB.orders.filter(function(o){return o.uid===u.id}).reverse();
-h='<h1>Moje konto</h1>'+NOTE+'<div class="box"><p>Zalogowano jako <b>'+esc(u.name)+'</b> ('+esc(u.email)+')</p><label>Adres dostawy<textarea id="aa" rows="2">'+esc(u.addr||"")+'</textarea></label><button type="button" class="add" data-act="addr">Zapisz adres</button> <button type="button" class="add ghost" data-act="out">Wyloguj</button></div><h2>Moje zamówienia</h2>'+(os.length?os.map(function(o){return orderCard(o,wdBox(o))}).join(""):'<p class="note">Nie masz jeszcze zamówień.</p>')}
+h='<h1>Moje konto</h1>'+NOTE+'<div class="box" id="abx"><p>Zalogowano jako <b>'+esc(u.name)+'</b> ('+esc(u.email)+')</p><h2 class="sech">Dane do zamówień</h2><p class="hint">Uzupełnimy je za Ciebie w kasie.</p>'+fld("at","Telefon",'<input id="at" type="tel" autocomplete="tel" placeholder="np. 600 100 200" value="'+esc(u.tel||"")+'">')+fld("aa","Ulica i numer domu",'<input id="aa" autocomplete="street-address" value="'+esc(u.street||u.addr||"")+'">')+'<div class="grid2">'+fld("apc","Kod pocztowy",'<input id="apc" inputmode="numeric" autocomplete="postal-code" placeholder="00-000" value="'+esc(u.pc||"")+'">')+fld("ac","Miasto",'<input id="ac" autocomplete="address-level2" value="'+esc(u.city||"")+'">')+'</div><div class="btns"><button type="button" class="add" data-act="addr">Zapisz dane</button><button type="button" class="add ghost" data-act="out">Wyloguj</button></div></div><h2>Moje zamówienia</h2>'+(os.length?os.map(function(o){return orderCard(o,'<a class="lnk" href="#zamowienie-'+esc(o.id)+'">Szczegóły zamówienia</a>'+(o.st==="Odstąpienie zgłoszone"?'<div class="wdi">'+wdInfo()+'</div>':'')+wdBox(o))}).join(""):'<p class="note">Nie masz jeszcze zamówień.</p>')}
 $("acb").innerHTML=crumbs([[u?"Moje konto":"Konto"]])+h}
 function who(o){var u=DB.users.filter(function(x){return x.id===o.uid})[0],g=o.g||u||{};return '<div>'+esc(g.name)+', '+esc(g.email)+(g.tel?', '+esc(g.tel):'')+(g.addr?'<br>'+esc(g.addr):'')+(o.fv?'<br>Faktura: '+esc(o.fv.firm)+', NIP '+esc(o.fv.nip)+', '+esc(o.fv.addr):'')+(o.note?'<br>Uwagi: '+esc(o.note):'')+(u?'':' <span class="badge2">bez konta</span>')+'</div>'}
 
@@ -1800,11 +1883,12 @@ function homeSave(){if(!homeEd||busy)return;if(!canW)return toast("Masz dostęp 
 /* ustawienia sklepu */
 function setDirty(){return !!setEd&&JSON.stringify(setEd)!==JSON.stringify(SHOP)}
 function sfI(id,lab,key,o){o=o||{};var v=setEd[key];if(typeof v==="number")v=dec(v);return fld(id,lab,o.ta?'<textarea id="'+id+'" data-s="'+key+'" rows="'+o.ta+'">'+esc(v)+'</textarea>':'<input id="'+id+'" data-s="'+key+'"'+(o.im?' inputmode="'+o.im+'"':'')+(o.ph?' placeholder="'+esc(o.ph)+'"':'')+' value="'+esc(v)+'" autocomplete="off">',{hint:o.hint})}
-function setAdm(){if(!setEd)setEd=clone(SHOP);var miss=[["firm","nazwa firmy"],["nip","NIP"],["pc","kod pocztowy"],["email","e-mail"],["phone","telefon"],["hours","godziny otwarcia"]].filter(function(m){return !String(SHOP[m[0]]||"").trim()}).map(function(m){return m[1]});
+function setAdm(){if(!setEd)setEd=clone(SHOP);var miss=[["firm","nazwa firmy"],["nip","NIP"],["pc","kod pocztowy"],["email","e-mail"],["phone","telefon"],["hours","godziny otwarcia"],["bank","numer konta"]].filter(function(m){return !String(SHOP[m[0]]||"").trim()}).map(function(m){return m[1]});
 var h='<div class="ah"><div><h1>Ustawienia sklepu</h1><p class="asub">Dane firmy, kontakt, godziny otwarcia i ceny dostaw. Puste pola nie pokazują się w sklepie.</p></div></div>'+modeNote();
 if(miss.length)h+='<div class="mnote warn">Do uzupełnienia: '+miss.join(", ")+'.</div>';
 h+='<div class="hform"><section class="fsx" aria-labelledby="ss1"><h2 id="ss1">Sklep i firma</h2><div class="grid2">'+sfI("s_firm","Nazwa firmy","firm",{hint:"Pokaże się w stopce i w regulaminie."})+sfI("s_nip","NIP","nip",{im:"numeric"})+sfI("s_street","Ulica i numer","street")+'<div class="grid2">'+sfI("s_pc","Kod pocztowy","pc",{ph:"70-000",im:"numeric"})+sfI("s_city","Miasto","city")+'</div>'+sfI("s_email","E-mail","email",{im:"email"})+sfI("s_phone","Telefon","phone",{im:"tel"})+'</div>'+sfI("s_hours","Godziny otwarcia","hours",{ta:3,hint:"Każdy dzień albo zakres dni w nowej linii, np. Pn–Pt 10–18."})+'</section>';
 h+='<section class="fsx" aria-labelledby="ss2"><h2 id="ss2">Dostawa</h2><div class="grid3">'+sfI("s_free","Darmowa dostawa od (zł)","free",{im:"decimal",hint:"0 wyłącza darmową dostawę."})+sfI("s_pk","Paczkomat InPost (zł)","pk",{im:"decimal"})+sfI("s_ku","Kurier (zł)","ku",{im:"decimal"})+'</div><p class="hint">Po zmianie progu darmowej dostawy popraw też tekst paska na górze strony (zakładka Strona główna).</p></section>';
+h+='<section class="fsx" aria-labelledby="ss5"><h2 id="ss5">Płatności</h2>'+sfI("s_bank","Numer konta do przelewów","bank",{im:"numeric",hint:"Pokaże się klientom, którzy wybiorą przelew tradycyjny."})+'</section>';
 h+='<section class="fsx" aria-labelledby="ss3"><h2 id="ss3">Media społecznościowe</h2><div class="grid2">'+sfI("s_fb","Facebook (adres strony)","fb")+sfI("s_ig","Instagram (adres profilu)","ig")+'</div><p class="hint">Puste pole ukrywa ikonę w stopce.</p></section>';
 h+='<section class="fsx" aria-labelledby="ss4"><h2 id="ss4">Hasło do panelu</h2><div class="grid3">'+fld("sp_old","Obecne hasło",'<input id="sp_old" type="password" autocomplete="current-password">')+fld("sp_new","Nowe hasło",'<input id="sp_new" type="password" autocomplete="new-password">',{hint:"Co najmniej 8 znaków."})+fld("sp_new2","Powtórz nowe hasło",'<input id="sp_new2" type="password" autocomplete="new-password">')+'</div><button type="button" class="add ghost" data-act="pwchg">Zmień hasło</button>';
 h+='<h3 class="sech">Kod odzyskiwania</h3><p class="hint">'+(DB.rec?'Kod jest ustawiony. Jeśli go zgubiłeś, utwórz nowy – stary przestanie działać.':'Nie masz jeszcze kodu odzyskiwania. Utwórz go, żeby móc odzyskać dostęp, gdy zapomnisz hasła.')+'</p><div class="grid3">'+fld("sp_cur","Hasło do panelu",'<input id="sp_cur" type="password" autocomplete="current-password">')+'</div><button type="button" class="add ghost" data-act="recgen">Utwórz nowy kod odzyskiwania</button></section>';
@@ -1817,6 +1901,7 @@ Object.keys(S).forEach(function(k){if(typeof S[k]==="string")S[k]=S[k].trim()});
 if(S.nip&&!okNip(S.nip))bad.push(["s_nip","Sprawdź NIP. Powinien mieć 10 cyfr."]);
 if(S.pc){if(fmtPc(S.pc))S.pc=fmtPc(S.pc);else bad.push(["s_pc","Kod pocztowy w formacie 00-000."])}
 if(S.email&&!okEmail(S.email))bad.push(["s_email","Sprawdź adres e-mail."]);
+if(S.bank){var bnr=S.bank.replace(/\s/g,"").toUpperCase().replace(/^PL/,"");if(!/^\d{26}$/.test(bnr))bad.push(["s_bank","Numer konta powinien mieć 26 cyfr."]);else S.bank=bnr}
 ["fb","ig"].forEach(function(k){if(S[k]&&!/^https?:\/\//i.test(S[k]))S[k]="https://"+S[k]});
 showErr(bad,$("pnb"));if(bad.length)return;
 busy=true;store.saveShop(S).then(function(){busy=false;setEd=clone(SHOP);renderPanel();toast("Ustawienia zapisane.")},function(){busy=false})}
@@ -1912,7 +1997,7 @@ case "reset":if(window._rs!==1){window._rs=1;return toast("Kliknij jeszcze raz, 
 case "seeddb":return replaceAll(clone(C),clone(P));
 case "wd":wdOpen=arg;return renderAcct();
 case "wdx":wdOpen=null;return renderAcct();
-case "wdc":var o=DB.orders.filter(function(x){return x.id===arg})[0];o.st="Odstąpienie zgłoszone";o.wd=Date.now();wdOpen=null;save();renderAcct();return toast("Odstąpienie przyjęte. Potwierdzenie wyślemy e-mailem.");
+case "wdc":var o=DB.orders.filter(function(x){return x.id===arg})[0];o.st="Odstąpienie zgłoszone";o.wd=Date.now();wdOpen=null;save();renderAcct();return toast("Odstąpienie przyjęte.");
 case "seed":return seed();
 case "order":return placeOrder();
 case "nl":var em=val("nle").toLowerCase();if(!okEmail(em))return showErr([["nle","Podaj poprawny adres e-mail, np. jan@example.com."]],$("nlb"));showErr([],$("nlb"));if(DB.nl.some(function(x){return x.email===em}))return toast("Ten adres jest już zapisany.");DB.nl.push({email:em,ts:Date.now()});save();$("nle").value="";return toast("Zapisano. Dziękujemy!");
@@ -1920,11 +2005,11 @@ case "wdg":var nr=val("wn").toUpperCase(),we=val("we").toLowerCase(),og=DB.order
 if(!nr)wb.push(["wn","Podaj numer zamówienia, np. Z-1001."]);if(!okEmail(we))wb.push(["we","Podaj adres e-mail podany przy zamówieniu."]);
 if(!wb.length&&!og)wb.push(["wn","Nie znaleźliśmy zamówienia o tym numerze i adresie e-mail."]);else if(og&&!canWd(og))wb.push(["wn","Dla tego zamówienia nie można już zgłosić odstąpienia online. Napisz do nas."]);
 showErr(wb,$("wbox"));if(wb.length)return;
-og.st="Odstąpienie zgłoszone";og.wd=Date.now();save();$("wn").value="";$("we").value="";return toast("Odstąpienie od zamówienia "+og.id+" przyjęte.");
+og.st="Odstąpienie zgłoszone";og.wd=Date.now();save();$("wbox").innerHTML=wdDone(og);var wm=$("wbox").querySelector(".okmsg");if(wm)wm.focus();return;
 case "msg":case "lead":var fl=cmd==="lead",nm=val(fl?"fn":"cn"),ml=val(fl?"fe":"ce"),tx=val(fl?"fm":"cm"),mb=[];
 if(!nm)mb.push([fl?"fn":"cn",fl?"Podaj nazwę firmy.":"Podaj imię."]);if(!okEmail(ml))mb.push([fl?"fe":"ce","Podaj poprawny adres e-mail, np. jan@example.com."]);if(!tx&&!fl)mb.push(["cm","Napisz, w czym możemy pomóc."]);
 showErr(mb,$(fl?"fbox":"cbox"));if(mb.length)return;
-DB.leads.push({type:fl?"firma":"kontakt",name:nm,email:ml,q:fl?val("fq"):"",m:tx,ts:Date.now()});save();renderInfo(fl?"dla-firm":"kontakt");var okb=$(fl?"fbox":"cbox"),okh=okb&&okb.querySelector("h2");if(okh)okh.insertAdjacentHTML("afterend",'<p class="okmsg" role="status">'+(fl?'Dziękujemy! Zapytanie trafiło do sklepu. Odpowiemy z wyceną na adres '+esc(ml)+'.':'Dziękujemy! Wiadomość trafiła do sklepu. Odpowiemy na adres '+esc(ml)+'.')+'</p>');return toast(fl?"Zapytanie wysłane. Dziękujemy!":"Wiadomość wysłana. Dziękujemy!");
+DB.leads.push({type:fl?"firma":"kontakt",name:nm,email:ml,q:fl?val("fq"):"",m:tx,ts:Date.now()});save();renderInfo(fl?"dla-firm":"kontakt");var okb=$(fl?"fbox":"cbox"),okh=okb&&okb.querySelector("h2");if(okh){okh.insertAdjacentHTML("afterend",'<p class="okmsg" role="status">'+(fl?'Dziękujemy! Zapytanie trafiło do sklepu. Odpowiemy z wyceną na adres '+esc(ml)+'.':'Dziękujemy! Wiadomość trafiła do sklepu. Odpowiemy na adres '+esc(ml)+'.')+'</p>');var okm=okb.querySelector(".okmsg");okm.setAttribute("tabindex","-1");okm.focus()}return toast(fl?"Zapytanie wysłane. Dziękujemy!":"Wiadomość wysłana. Dziękujemy!");
 case "login":var le=val("le").toLowerCase(),lb=[];if(!okEmail(le))lb.push(["le","Podaj adres e-mail, na który założono konto."]);if(!$("lp").value)lb.push(["lp","Podaj hasło."]);showErr(lb,$("lbx"));if(lb.length)return;return hs(le+"|"+$("lp").value).then(function(x){var u=DB.users.filter(function(u){return u.email===le&&u.h===x})[0];if(!u)return showErr([["lp","Nieprawidłowy e-mail lub hasło."]],$("lbx"));DB.uid=u.id;save();renderAcct()});
 case "reg":var n2=val("rn"),e2=val("re").toLowerCase(),p2=$("rp").value,rb=[];
 if(!n2)rb.push(["rn","Podaj imię i nazwisko."]);if(!okEmail(e2))rb.push(["re","Podaj poprawny adres e-mail, np. jan@example.com."]);else if(DB.users.some(function(u){return u.email===e2}))rb.push(["re","Konto z tym adresem już istnieje. Zaloguj się."]);if(p2.length<8)rb.push(["rp","Hasło musi mieć co najmniej 8 znaków."]);
@@ -1934,7 +2019,9 @@ case "out":DB.uid=null;save();return renderAcct();
 case "cforgot":var fg=$("lfgt");if(fg){fg.hidden=!fg.hidden;t.setAttribute("aria-expanded",!fg.hidden)}return;
 case "sbuy":var mb2=document.querySelector("#pdp .addb[data-pdp]");return mb2&&addFromPdp(mb2);
 case "gosum":var sm=document.querySelector("#chb .sum"),h4=$("ck4");if(sm){sm.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"});h4.setAttribute("tabindex","-1");h4.focus({preventScroll:true})}return;
-case "addr":me().addr=val("aa");save();return toast("Adres zapisany.");
+case "addr":var ab=[],atl=val("at"),apc=val("apc");if(atl&&!okPhone(atl))ab.push(["at","Numer telefonu powinien mieć 9 cyfr."]);if(apc&&!fmtPc(apc))ab.push(["apc","Kod pocztowy w formacie 00-000."]);showErr(ab,$("abx"));if(ab.length)return;
+var mu=me();mu.tel=atl;mu.street=val("aa");mu.pc=apc?fmtPc(apc):"";mu.city=val("ac");delete mu.addr;save();["kt","ka","kpc","kc"].forEach(function(k){delete chk.f[k]});return toast("Dane zapisane.");
+case "copy":return copyText(arg);
 case "sset":var sp=$("spw").value;if(sp.length<8)return err("serr","Hasło musi mieć co najmniej 8 znaków.");return hs("seller|"+sp).then(function(x){DB.seller=x;isSeller=true;save();return recNew()});
 case "lforgot":lmode="forgot";return renderPanel();
 case "lback":lmode="";return renderPanel();
@@ -1969,8 +2056,8 @@ if(t.dataset.pdp){addFromPdp(t);return}
 if(t.dataset.rm){rmCart(t.dataset.rm);return}
 if(t.dataset.sg!=null&&t.classList.contains("sgo")){sgGo(+t.dataset.sg);return}
 if(t.id==="closeCart2"){setOpen(false);return}
-if(t.dataset.p){addCart(t.dataset.p,1,null,true);if(!$("checkout").hidden)renderCheckout();return}
-if(t.dataset.m){cart[t.dataset.m]--;if(cart[t.dataset.m]<1)delete cart[t.dataset.m];renderCart();if(!$("checkout").hidden)renderCheckout();if(!Object.keys(cart).length)$("closeCart").focus();return}
+if(t.dataset.p){var pk2=t.dataset.p;addCart(pk2,1,null,true);if(!$("checkout").hidden)renderCheckout();var pb=$("items").querySelector('[data-p="'+pk2.replace(/"/g,'\\"')+'"]');if(pb&&document.body.classList.contains("open"))pb.focus();return}
+if(t.dataset.m){var mk=t.dataset.m,mix=Object.keys(cart).indexOf(mk);cart[mk]--;if(cart[mk]<1)delete cart[mk];renderCart();if(!$("checkout").hidden)renderCheckout();if(document.body.classList.contains("open")){var mb=cart[mk]&&$("items").querySelector('[data-m="'+mk.replace(/"/g,'\\"')+'"]');if(mb)mb.focus();else cartFocus(mix)}return}
 if(t.dataset.v!=null&&t.classList.contains("vopt")){pickVar(t);return}
 if(t.dataset.qd){setQty(+t.dataset.qd);return}
 if(t.dataset.gi){pickImg(+t.dataset.gi);return}
