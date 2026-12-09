@@ -241,7 +241,8 @@ if(SHOPV.some(function(v){return !$(v).hidden}))route(true);
 refreshPanel()}
 
 /* ---------- zdjęcia, ceny, karty ---------- */
-function imgSrc(x){return !x?null:x.img?"/_blob/"+x.img:x.src?x.src:x.i?IMG[x.i]||null:null}
+function imgOk(u){return typeof u==="string"&&/^(data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+\/=]+$|blob:|img\/|\/_blob\/)/i.test(u)&&!/["'<>\s`]/.test(u)}
+function imgSrc(x){var u=!x?null:x.img?"/_blob/"+String(x.img):x.src?x.src:x.i?IMG[x.i]||null:null;return imgOk(u)?u:null}
 function icoFor(x){if(!x)return "box";if(x.ic&&ICONS[x.ic])return x.ic;if(x.c)return icoKey(cat(x.c));return icoKey(x)}
 function ph(x,nocap){return '<div class="ph"><span class="phi">'+icon(icoFor(x))+'</span>'+(nocap?'':'<span class="phx">Zdjęcie wkrótce</span>')+'</div>'}
 function pic(x,alt){var s=imgSrc(x);return s?'<img'+(x.fit?' class="fit"':'')+' src="'+s+'" alt="'+esc(alt!=null?alt:x.n)+'" loading="lazy" decoding="async">':ph(x)}
@@ -321,7 +322,7 @@ e.innerHTML='<div class="spi">'+(p?'<a href="#p-'+p.id+'" tabindex="-1" aria-hid
 function renderHome(){renderTop();renderHero();renderCats();renderFeat();renderTiles();renderSpecial();renderNews()}
 function carUpd(t){if(!t)return;var c=t.parentNode,max=t.scrollWidth-t.clientWidth-2;c.classList.toggle("noarr",max<=0);var p=c.querySelector(".prev"),n=c.querySelector(".next");if(p)p.disabled=t.scrollLeft<=2;if(n)n.disabled=t.scrollLeft>=max}
 function carAll(){Array.prototype.forEach.call(document.querySelectorAll(".track"),function(t){if(t.offsetParent)carUpd(t)})}
-function socOk(u){return !!u&&!/^https?:\/\/(www\.)?(facebook|instagram)\.com\/?$/i.test(String(u).trim())}
+function socOk(u){u=String(u||"").trim();return /^https:\/\/[^\s"'<>`]+$/i.test(u)&&!/^https?:\/\/(www\.)?(facebook|instagram)\.com\/?$/i.test(u)}
 function renderSoc(){var h="";if(socOk(SHOP.fb))h+='<a href="'+esc(SHOP.fb)+'" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a>';
 if(socOk(SHOP.ig))h+='<a href="'+esc(SHOP.ig)+'" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>';
 $("soc").innerHTML=h;$("soc").hidden=!h}
@@ -578,7 +579,11 @@ var ST=["Nowe","Opłacone","Wysłane","Zrealizowane","Odstąpienie zgłoszone","
 try{var raw=localStorage.getItem("mis_db");if(raw)DB=Object.assign(DB,JSON.parse(raw))}catch(e){}
 if(!DB.leads)DB.leads=[];if(!DB.nl)DB.nl=[];
 function save(){try{localStorage.setItem("mis_db",JSON.stringify(DB))}catch(e){}}
-function hs(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode("mis|"+s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
+function hx(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function hsOld(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode("mis|"+s)).then(hx)}
+function hSalt(){if(!DB.salt||!/^[0-9a-f]{32}$/.test(DB.salt)){var a=new Uint8Array(16);crypto.getRandomValues(a);DB.salt=hx(a);save()}return DB.salt}
+function hs(s){var salt=hSalt(),te=new TextEncoder();return crypto.subtle.importKey("raw",te.encode(s),"PBKDF2",false,["deriveBits"]).then(function(k){return crypto.subtle.deriveBits({name:"PBKDF2",salt:te.encode("mis|"+salt),iterations:210000,hash:"SHA-256"},k,256)}).then(function(b){return "p2$"+hx(b)})}
+function hck(s,stored){if(!stored)return Promise.resolve(false);return (String(stored).indexOf("p2$")===0?hs(s):hsOld(s)).then(function(x){return x===stored})}
 function me(){return DB.users.filter(function(u){return u.id===DB.uid})[0]}
 function val(i){var e=$(i);return e?e.value.trim():""}
 function err(i,m){var e=$(i);if(e)e.textContent=m}
@@ -724,7 +729,9 @@ function modeNote(){if(dbNote)return '<div class="mnote warn">'+esc(dbNote)+'</d
 if(MODE==="db"&&dbEmpty)return '<div class="mnote warn">Wspólna baza katalogu jest pusta, więc klienci widzą katalog domyślny.'+(canW?' <button type="button" class="add sm" data-act="seeddb">Wgraj obecny katalog do bazy</button>':'')+'</div>';
 if(MODE==="db")return '<div class="mnote"><span>Zmiany zapisują się od razu we wspólnej bazie i widzi je każdy klient.'+(canW?'':' <b>Masz dostęp tylko do podglądu.</b>')+'</span></div>';
 return '<div class="mnote">Zmiany zapisują się tylko w tej przeglądarce (wersja podglądowa). Zrób kopię w zakładce „Eksport i kopia”, żeby ich nie stracić.</div>'}
-var lmode="",recShow=null,recBack=null,recTries=0,recLock=0;
+var lmode="",recShow=null,recBack=null,recTries=0,recLock=0,pwTries=0,pwLock=0;
+function pwFail(){pwTries++;if(pwTries>=5){pwLock=Date.now()+60000;pwTries=0}}
+function pwWait(){return Date.now()<pwLock?"Za dużo nieudanych prób. Spróbuj ponownie za "+Math.ceil((pwLock-Date.now())/1000)+" s.":""}
 function recGen(){var A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint8Array(12),s="";crypto.getRandomValues(r);for(var i=0;i<12;i++)s+=A[r[i]%A.length];return s.slice(0,4)+"-"+s.slice(4,8)+"-"+s.slice(8)}
 function recNorm(c){return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
 function recNew(back){var c=recGen();return hs("rec|"+recNorm(c)).then(function(x){DB.rec=x;save();recShow=c;recBack=back||null;renderPanel()})}
@@ -953,7 +960,7 @@ if(S.nip&&!okNip(S.nip))bad.push(["s_nip","Sprawdź NIP. Powinien mieć 10 cyfr.
 if(S.pc){if(fmtPc(S.pc))S.pc=fmtPc(S.pc);else bad.push(["s_pc","Kod pocztowy w formacie 00-000."])}
 if(S.email&&!okEmail(S.email))bad.push(["s_email","Sprawdź adres e-mail."]);
 if(S.bank){var bnr=S.bank.replace(/\s/g,"").toUpperCase().replace(/^PL/,"");if(!/^\d{26}$/.test(bnr))bad.push(["s_bank","Numer konta powinien mieć 26 cyfr."]);else S.bank=bnr}
-["fb","ig"].forEach(function(k){if(S[k]&&!/^https?:\/\//i.test(S[k]))S[k]="https://"+S[k]});
+["fb","ig"].forEach(function(k){if(!S[k])return;S[k]=String(S[k]).trim().replace(/^http:\/\//i,"https://");if(!/^https:\/\//i.test(S[k]))S[k]="https://"+S[k];if(!socOk(S[k]))bad.push(["s_"+k,"Wpisz pełny adres profilu, np. https://www.facebook.com/nazwa-sklepu"])});
 showErr(bad,$("pnb"));if(bad.length)return;
 busy=true;store.saveShop(S).then(function(){busy=false;setEd=clone(SHOP);renderPanel();toast("Ustawienia zapisane.")},function(){busy=false})}
 /* zamówienia, wiadomości, eksport */
@@ -1068,7 +1075,7 @@ case "msg":case "lead":var fl=cmd==="lead",nm=val(fl?"fn":"cn"),ml=val(fl?"fe":"
 if(!nm)mb.push([fl?"fn":"cn",fl?"Podaj nazwę firmy.":"Podaj imię."]);if(!okEmail(ml))mb.push([fl?"fe":"ce","Podaj poprawny adres e-mail, np. jan@example.com."]);if(!tx&&!fl)mb.push(["cm","Napisz, w czym możemy pomóc."]);
 showErr(mb,$(fl?"fbox":"cbox"));if(mb.length)return;
 DB.leads.push({type:fl?"firma":"kontakt",name:nm,email:ml,q:fl?val("fq"):"",m:tx,ts:Date.now()});save();renderInfo(fl?"dla-firm":"kontakt");var okb=$(fl?"fbox":"cbox"),okh=okb&&okb.querySelector("h2");if(okh){okh.insertAdjacentHTML("afterend",'<p class="okmsg" role="status">'+(fl?'Dziękujemy! Zapytanie jest zapisane w panelu sklepu. W działającym sklepie odpowiemy z wyceną na adres '+esc(ml)+'.':'Dziękujemy! Wiadomość jest zapisana w panelu sklepu. W działającym sklepie odpowiemy na adres '+esc(ml)+'.')+'</p>');var okm=okb.querySelector(".okmsg");okm.setAttribute("tabindex","-1");okm.focus()}return toast(fl?"Zapytanie zapisane.":"Wiadomość zapisana.");
-case "login":showErr([],$("rbx"));var le=val("le").toLowerCase(),lb=[];if(!okEmail(le))lb.push(["le","Podaj adres e-mail, na który założono konto."]);if(!$("lp").value)lb.push(["lp","Podaj hasło."]);showErr(lb,$("lbx"));if(lb.length)return;return hs(le+"|"+$("lp").value).then(function(x){var u=DB.users.filter(function(u){return u.email===le&&u.h===x})[0];if(!u)return showErr([["lp","Nieprawidłowy e-mail lub hasło."]],$("lbx"));DB.uid=u.id;save();renderAcct()});
+case "login":showErr([],$("rbx"));var le=val("le").toLowerCase(),lb=[];if(!okEmail(le))lb.push(["le","Podaj adres e-mail, na który założono konto."]);if(!$("lp").value)lb.push(["lp","Podaj hasło."]);showErr(lb,$("lbx"));if(lb.length)return;if(pwWait())return showErr([["lp",pwWait()]],$("lbx"));var lpw=$("lp").value,lu=DB.users.filter(function(u){return u.email===le})[0];return hck(le+"|"+lpw,lu&&lu.h).then(function(okl){if(!okl){pwFail();return showErr([["lp","Nieprawidłowy e-mail lub hasło."]],$("lbx"))}pwTries=0;var fin=function(){DB.uid=lu.id;save();renderAcct()};if(String(lu.h).indexOf("p2$")!==0)return hs(le+"|"+lpw).then(function(y){lu.h=y;fin()});fin()});
 case "reg":showErr([],$("lbx"));var n2=val("rn"),e2=val("re").toLowerCase(),p2=$("rp").value,rb=[];
 if(!n2)rb.push(["rn","Podaj imię i nazwisko."]);if(!okEmail(e2))rb.push(["re","Podaj poprawny adres e-mail, np. jan@example.com."]);else if(DB.users.some(function(u){return u.email===e2}))rb.push(["re","Konto z tym adresem już istnieje. Zaloguj się."]);if(p2.length<8)rb.push(["rp","Hasło musi mieć co najmniej 8 znaków."]);
 showErr(rb,$("rbx"));if(rb.length)return;
@@ -1087,13 +1094,13 @@ case "lforgot":lmode="forgot";return renderPanel();
 case "lback":lmode="";return renderPanel();
 case "recreset":if(!$("rconf").checked)return err("serr","Zaznacz pole potwierdzenia.");DB.seller=null;DB.rec=null;save();lmode="";renderPanel();return toast("Stare hasło usunięte. Ustaw nowe.");
 case "recuse":if(Date.now()<recLock)return err("serr","Za dużo prób. Spróbuj ponownie za "+Math.ceil((recLock-Date.now())/1000)+" s.");var rn=$("rnew").value;if(rn.length<8)return err("serr","Nowe hasło musi mieć co najmniej 8 znaków.");if(rn!==$("rnew2").value)return err("serr","Hasła nie są takie same.");
-return hs("rec|"+recNorm(val("rcode"))).then(function(x){if(x!==DB.rec){recTries++;if(recTries>=5){recLock=Date.now()+30000;recTries=0}return err("serr","Nieprawidłowy kod odzyskiwania.")}recTries=0;return hs("seller|"+rn).then(function(y){DB.seller=y;isSeller=true;lmode="";save();toast("Hasło zmienione. Stary kod już nie działa – zapisz nowy.");return recNew()})});
+return hck("rec|"+recNorm(val("rcode")),DB.rec).then(function(okr){if(!okr){recTries++;if(recTries>=5){recLock=Date.now()+30000;recTries=0}return err("serr","Nieprawidłowy kod odzyskiwania.")}recTries=0;return hs("seller|"+rn).then(function(y){DB.seller=y;isSeller=true;lmode="";save();toast("Hasło zmienione. Stary kod już nie działa – zapisz nowy.");return recNew()})});
 case "reccopy":return copyText(recShow);
 case "recfile":return offer("made-in-szczecin-kod-odzyskiwania.txt","Kod odzyskiwania do panelu sklepu Made in Szczecin:\r\n"+recShow+"\r\n");
 case "recok":if(!$("recsaved").checked)return err("serr","Zaznacz, że kod jest zapisany. Bez niego nie odzyskasz hasła.");recShow=null;if(recBack)adm.tab=recBack;recBack=null;return renderPanel();
-case "pwchg":var po=$("sp_old").value,pn=$("sp_new").value;return hs("seller|"+po).then(function(x){if(x!==DB.seller)return showErr([["sp_old","Nieprawidłowe obecne hasło."]],$("pnb"));if(pn.length<8)return showErr([["sp_new","Nowe hasło musi mieć co najmniej 8 znaków."]],$("pnb"));if(pn!==$("sp_new2").value)return showErr([["sp_new2","Hasła nie są takie same."]],$("pnb"));return hs("seller|"+pn).then(function(y){DB.seller=y;save();renderPanel();toast("Hasło zmienione.")})});
-case "recgen":return hs("seller|"+$("sp_cur").value).then(function(x){if(x!==DB.seller)return showErr([["sp_cur","Nieprawidłowe hasło."]],$("pnb"));toast("Nowy kod gotowy. Poprzedni przestał działać.");return recNew("set")});
-case "slog":return hs("seller|"+$("spw").value).then(function(x){if(x!==DB.seller)return err("serr","Nieprawidłowe hasło.");isSeller=true;renderPanel()});
+case "pwchg":var po=$("sp_old").value,pn=$("sp_new").value;return hck("seller|"+po,DB.seller).then(function(okp){if(!okp)return showErr([["sp_old","Nieprawidłowe obecne hasło."]],$("pnb"));if(pn.length<8)return showErr([["sp_new","Nowe hasło musi mieć co najmniej 8 znaków."]],$("pnb"));if(pn!==$("sp_new2").value)return showErr([["sp_new2","Hasła nie są takie same."]],$("pnb"));return hs("seller|"+pn).then(function(y){DB.seller=y;save();renderPanel();toast("Hasło zmienione.")})});
+case "recgen":return hck("seller|"+$("sp_cur").value,DB.seller).then(function(okg){if(!okg)return showErr([["sp_cur","Nieprawidłowe hasło."]],$("pnb"));toast("Nowy kod gotowy. Poprzedni przestał działać.");return recNew("set")});
+case "slog":if(pwWait())return err("serr",pwWait());var slp=$("spw").value;return hck("seller|"+slp,DB.seller).then(function(oks){if(!oks){pwFail();return err("serr","Nieprawidłowe hasło.")}pwTries=0;var fin=function(){isSeller=true;renderPanel()};if(String(DB.seller).indexOf("p2$")!==0)return hs("seller|"+slp).then(function(y){DB.seller=y;save();fin()});fin()});
 case "sout":closeSlide(true);isSeller=false;homeEd=null;setEd=null;return renderPanel();
 }}
 
